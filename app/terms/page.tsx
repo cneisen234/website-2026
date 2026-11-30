@@ -11,7 +11,7 @@ const sections: LegalSection[] = [
     heading: 'These terms',
     body: [
       'These terms are an agreement between Kindling Digital ("Kindling", "we", "us"), a Michigan sole proprietorship, and the business that uses our services ("you", "the client"), including the people the client invites to Pilot Light. They cover our websites and software services, Pilot Light (the dashboard at pilotlight.kindlingdigital.org), the Pilot Light phone app, and Lena, the assistant inside them. By creating a Pilot Light account or using our services, you agree to them.',
-      'Your plan (what it includes, its price and any minimum term) is described on our pricing page or agreed with you in writing. If your written agreement with us says something different from these terms, your written agreement wins.',
+      'Your plan (what it includes and its price) is described on our pricing page or agreed with you in writing. If your written agreement with us says something different from these terms, your written agreement wins.',
     ],
   },
   {
@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
   {
     heading: 'Ending the service',
     body: [
-      'You can cancel as your plan allows (after any minimum term). We may end or suspend the service if you seriously break these terms or don’t pay, after notice where we reasonably can. When the service ends, you can download your business’s information from Pilot Light, and we then delete it as described in the Privacy Policy. What you keep after canceling (such as your branding or domain) is described in your plan.',
+      'You can cancel at any time. We may end or suspend the service if you seriously break these terms or don’t pay, after notice where we reasonably can. When the service ends, you can download your business’s information from Pilot Light, and we then delete it as described in the Privacy Policy. What you keep after canceling (such as your branding or domain) is described in your plan.',
     ],
   },
   {

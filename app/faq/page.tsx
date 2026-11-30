@@ -31,12 +31,12 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'Is there a contract or minimum?',
         answer:
-          "There's a 3-month minimum to start. After that it's month to month and you can cancel whenever you want.",
+          "No. It's month to month and you can cancel whenever you want.",
       },
       {
         question: 'Do I pay anything upfront?',
         answer:
-          "There's no deposit. You sign on for the 3-month minimum, and you're not charged your first month until your website is actually live.",
+          "There's no deposit, and you're not charged your first month until your website is actually live.",
       },
     ],
   },
@@ -47,7 +47,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'What happens if I cancel?',
         answer:
-          "After your 3-month minimum you can cancel anytime. Your brand packet — the logo, colors, and fonts — is yours to keep forever, and so is your domain, as long as you cover the renewal fees from there on. The website and the other services come down at the end of your last billing cycle, the same way any subscription works.",
+          "You can cancel anytime. Your brand packet — the logo, colors, and fonts — is yours to keep forever, and so is your domain, as long as you cover the renewal fees from there on. The website and the other services come down at the end of your last billing cycle, the same way any subscription works.",
       },
       {
         question: 'Can I keep my website if I stop?',
