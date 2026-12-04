@@ -1,8 +1,5 @@
-// Outside services we connect to a custom website for clients who aren't on Pilot Light.
-// $500 setup + $50/month per connection, none included (Chris, 2026-11-25).
-// Shown on the Pricing and Services pages. Plain words only: these are for non-tech readers.
-export const integrationPrice = '$500 setup + $50/month each';
-
+// Outside services we connect to a client's website.
+// Shown on the Services page. Plain words only: these are for non-tech readers.
 export const integrations = [
   'Square & Clover registers',
   'Stripe & PayPal payments',

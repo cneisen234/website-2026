@@ -92,7 +92,7 @@ function emailShell(opts: { preheader: string; eyebrow: string; heading: string;
           <tr>
             <td style="background-color:${C.midnight};padding:28px 32px;">
               <p style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;font-family:${SERIF};">Kindling Digital</p>
-              <p style="margin:6px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${C.emberOrange};font-family:${FONT};">Custom digital &amp; tech for small business</p>
+              <p style="margin:6px 0 0;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${C.emberOrange};font-family:${FONT};">Custom websites &amp; software</p>
             </td>
           </tr>
           <tr><td style="height:5px;background-color:${C.emberDeep};line-height:5px;font-size:0;">&nbsp;</td></tr>

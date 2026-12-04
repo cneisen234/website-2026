@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/services",
     "/pilot-light",
-    "/pricing",
     "/about",
     "/portfolio",
     "/reviews",

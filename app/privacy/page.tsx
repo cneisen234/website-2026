@@ -10,7 +10,7 @@ const sections: LegalSection[] = [
   {
     heading: 'Who we are',
     body: [
-      'Kindling Digital ("Kindling", "we", "us") is a small business based in Michigan that builds and runs websites and software for other small businesses. This policy covers this website (kindlingdigital.org), Pilot Light (the dashboard at pilotlight.kindlingdigital.org), the Pilot Light phone app, and the assistant called Lena that works inside them.',
+      'Kindling Digital ("Kindling", "we", "us") is a business based in Michigan that builds and runs websites and software for other businesses. This policy covers this website (kindlingdigital.org), Pilot Light (the dashboard at pilotlight.kindlingdigital.org), the Pilot Light phone app, and the assistant called Lena that works inside them.',
       'Pilot Light is used by our clients (the businesses we work for) and the people they invite, such as an assistant. Pilot Light also holds information about our clients’ own customers. For that information, our client decides what is collected and why, and we handle it on their behalf (see section 5 and our Client Data Agreement).',
     ],
   },
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="October 12, 2026"
+      updated="December 4, 2026"
       intro="This explains what information Kindling Digital collects through this website, Pilot Light and its phone app, how we use it, and the choices you have."
       sections={sections}
     />

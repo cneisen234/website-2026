@@ -11,7 +11,7 @@ const sections: LegalSection[] = [
     heading: 'These terms',
     body: [
       'These terms are an agreement between Kindling Digital ("Kindling", "we", "us"), a Michigan sole proprietorship, and the business that uses our services ("you", "the client"), including the people the client invites to Pilot Light. They cover our websites and software services, Pilot Light (the dashboard at pilotlight.kindlingdigital.org), the Pilot Light phone app, and Lena, the assistant inside them. By creating a Pilot Light account or using our services, you agree to them.',
-      'Your plan (what it includes and its price) is described on our pricing page or agreed with you in writing. If your written agreement with us says something different from these terms, your written agreement wins.',
+      'Your plan (what it includes and its price) is described in your estimate or agreed with you in writing. If your written agreement with us says something different from these terms, your written agreement wins.',
     ],
   },
   {
@@ -86,7 +86,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="October 12, 2026"
+      updated="December 4, 2026"
       intro="The terms for working with Kindling Digital and using Pilot Light, its phone app and Lena."
       sections={sections}
     />

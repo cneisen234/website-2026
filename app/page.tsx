@@ -5,57 +5,39 @@ import PresentationVideo from '@/components/PresentationVideo';
 
 const capabilities = [
   {
-    title: 'Get online',
+    title: 'Your website',
     accent: 'var(--ember-deep)',
     tint: 'rgba(194, 65, 12, 0.1)',
-    body: 'When people search for you and come up empty — or the site they find undersells how good you really are. A custom site that puts your best foot forward.',
-    items: ['Custom websites', 'Website redesigns', 'Connect your other services', 'Custom domains'],
+    body: 'Designed from scratch to look like your business, with your logo, colors and fonts.',
+    items: ['Custom websites', 'Website redesigns', 'Branding & logo', 'Custom domains'],
   },
   {
-    title: 'Sell & book',
+    title: 'Orders & bookings',
     accent: 'var(--forest-green)',
     tint: 'rgba(95, 167, 119, 0.14)',
-    body: 'When every order or booking means a phone call, a text, or waiting until morning. Let customers browse, buy, pay, and book on their own — right from your site, any time of day.',
+    body: 'Customers order, pay and book right on your site, set up the way you already sell.',
     items: ['Online payments', 'Ecommerce', 'Booking & scheduling', 'Contact & intake forms'],
   },
   {
-    title: 'Work smarter',
+    title: 'Software & automation',
     accent: 'var(--honey-gold)',
     tint: 'rgba(240, 185, 73, 0.16)',
-    body: 'When you are retyping the same information, doing everything by hand, or juggling tools that refuse to talk to each other. Custom software and automation that take the busywork off your plate.',
-    items: ['Custom software', 'Web applications', 'Business automation', 'Integrations', 'Internal tools'],
+    body: 'Custom tools that take over the work you do by hand and connect the ones you already use.',
+    items: ['Custom software', 'Web applications', 'Business automation', 'Integrations'],
   },
   {
-    title: 'And a hand with the rest',
+    title: 'Tech support',
     accent: 'var(--ember-orange)',
     tint: 'rgba(234, 88, 12, 0.12)',
-    body: 'When something breaks, needs an update, or you just do not know who to call. A real person who knows your business and handles the tech side as things come up.',
-    items: ['Website updates', 'Tech support', 'Software setup & training', 'Wi-Fi & networking'],
-  },
-];
-
-const solved = [
-  {
-    problem: 'Off-the-shelf ordering doesn’t fit how you sell?',
-    fix: 'We build it around your menu.',
-    accent: 'var(--ember-deep)',
-  },
-  {
-    problem: 'Paying for five apps that don’t talk to each other?',
-    fix: 'We build one place to run it all.',
-    accent: 'var(--forest-green)',
-  },
-  {
-    problem: 'Your business grew but your website didn’t?',
-    fix: 'We grow it right along with you.',
-    accent: 'var(--honey-gold)',
+    body: 'Chris keeps it all running, in person if you’re local and remotely if you’re not.',
+    items: ['Website updates', 'Troubleshooting', 'Software setup & training', 'Wi-Fi & networking'],
   },
 ];
 
 const work = [
   {
     name: 'Soady Poppers',
-    tag: 'Soda shop · online ordering',
+    about: 'Customers build their own soda online, step by step, priced as they go.',
     image: '/soadypopperdesktop.webp',
     width: 1703,
     height: 853,
@@ -65,7 +47,7 @@ const work = [
   },
   {
     name: 'Fitness Inspired',
-    tag: 'Personal training · online plans',
+    about: 'Ashley sells her training plans online and runs the business from one dashboard.',
     image: '/fitnessinspireddesktop.webp',
     width: 1675,
     height: 934,
@@ -75,7 +57,7 @@ const work = [
   },
   {
     name: 'Oscoda County Chamber',
-    tag: 'Chamber of commerce · events & directory',
+    about: 'Events, a member directory and a county guide, designed around the Chamber’s seal.',
     image: '/oscodachamber-desktop.webp',
     width: 1720,
     height: 892,
@@ -113,24 +95,19 @@ export default function Home() {
         <div className="container mx-auto px-4 py-20 md:py-28 relative">
           <div className="grid md:grid-cols-12 gap-12 items-center">
             <div className="md:col-span-7">
-              <span className="badge badge-tilt mb-6 fade-in-up">
-                <span className="badge-dot" />
-                Digital & tech for small business
-              </span>
-
               <h1
                 className="mb-6 fade-in-up stagger-1"
                 style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)', fontWeight: 600 }}
               >
                 <span className="block text-[2.4rem] md:text-5xl lg:text-6xl leading-[1.05]">
-                  We build and run the technology behind
+                  Websites and software built around
                 </span>
                 <span
                   className="block italic text-[2.4rem] md:text-5xl lg:text-6xl leading-[1.05] mt-1"
                   style={{ color: 'var(--ember-deep)' }}
                 >
                   <span className="relative inline-block">
-                    small businesses.
+                    your business.
                     <svg
                       className="absolute -bottom-1 left-0 w-full"
                       height="14"
@@ -156,8 +133,8 @@ export default function Home() {
                 className="text-lg md:text-xl max-w-xl mb-8 fade-in-up stagger-2"
                 style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}
               >
-                A custom website built around how your business runs, the software to run
-                it from, and Chris, who keeps it all working.
+                We get to know your business, design and build the technology around it, and
+                stay with you after it&apos;s live.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 fade-in-up stagger-3">
@@ -272,12 +249,11 @@ export default function Home() {
                 </em>
               </h2>
               <p className="text-lg mb-8 max-w-xl" style={{ color: 'var(--bone)', opacity: 0.78, lineHeight: '1.7' }}>
-                We record how your business runs in a custom website, then build Pilot Light into it, so everything runs from
-                one place. Ask Lena for anything in plain words, tap Allow, and it&apos;s live, from your dashboard or the iPhone
-                app. It comes with Business in a Box.
+                Pilot Light is the software we build into your website, so your orders, customers and tools run from one
+                place. Ask Lena for anything in plain words, tap Allow, and it&apos;s live.
               </p>
               <ul className="grid sm:grid-cols-2 gap-3 mb-10 max-w-xl">
-                {['Everything connected, nothing entered twice', 'Routine work handled automatically', 'Nothing changes until you tap Allow', 'Unlimited updates & support'].map((item) => (
+                {['Everything connected, nothing entered twice', 'Routine work handled automatically', 'Nothing changes until you tap Allow', 'Updates & support'].map((item) => (
                   <li key={item} className="flex items-start gap-2.5" style={{ color: 'var(--bone)' }}>
                     <svg width="18" height="18" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0">
                       <path d="M3 8l3 3 7-7" stroke="#fb923c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -328,20 +304,9 @@ export default function Home() {
 
         <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl mb-16">
-            <span className="badge badge-tilt mb-4">
-              <span className="badge-dot" />
-              What We Do
-            </span>
             <h2 className="text-4xl md:text-6xl leading-[1.05] mb-6" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-              Whatever&apos;s getting in the way, there&apos;s probably a fix.
+              What we do for you
             </h2>
-            <p className="text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}>
-              Most people find us for a website — but that&apos;s just where it starts.
-              Customers who can&apos;t find you. Orders taken by hand. The same question
-              answered five times a day. Tools that won&apos;t talk to each other. If it&apos;s
-              digital and it&apos;s slowing you down, there&apos;s a good chance we can fix it — and
-              stick around to keep it running.
-            </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-x-8 gap-y-10 max-w-6xl tilt-alt">
@@ -387,32 +352,6 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Problems we've solved */}
-          <div className="mt-20 max-w-6xl">
-            <h3 className="text-3xl md:text-4xl mb-8" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-              Problems we&apos;ve solved
-            </h3>
-            <div className="grid md:grid-cols-3 gap-8">
-              {solved.map((s) => (
-                <div
-                  key={s.problem}
-                  className="card-fun tilt-none p-7"
-                  style={{ backgroundColor: 'white', ['--shadow-color' as string]: s.accent } as CSSProperties}
-                >
-                  <p className="text-lg mb-2" style={{ color: 'var(--ash-gray)', lineHeight: '1.5' }}>{s.problem}</p>
-                  <p className="text-xl" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)', lineHeight: '1.3' }}>{s.fix}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-10">
-              <a href="/portfolio" className="group inline-flex items-center gap-2 font-medium text-lg transition-all" style={{ color: 'var(--ember-deep)' }}>
-                See our work
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-1">
-                  <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -426,19 +365,14 @@ export default function Home() {
         <div className="container mx-auto px-4 relative">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div className="max-w-2xl">
-              <span className="badge badge-on-dark badge-tilt mb-4">
-                <span className="badge-dot" />
-                The Work
-              </span>
               <h2
                 className="text-4xl md:text-6xl mb-6 leading-[1.05]"
                 style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
               >
-                Take a look for yourself.
+                No two businesses run the same way.
               </h2>
               <p className="text-lg" style={{ color: 'var(--bone)', opacity: 0.75, lineHeight: '1.7' }}>
-                Every site is built by hand and made to match the business behind it. These
-                are real, live businesses we&apos;ve worked with.
+                We got to know each of these, then designed and built their site from scratch.
               </p>
             </div>
 
@@ -495,7 +429,7 @@ export default function Home() {
                     </svg>
                   </div>
                   <p className="text-sm mt-1" style={{ color: 'var(--bone)', opacity: 0.55 }}>
-                    {project.tag}
+                    {project.about}
                   </p>
                 </div>
               </a>
@@ -504,119 +438,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing contrast — CREAM */}
+      {/* Ongoing partner — CREAM */}
       <section className="py-20 md:py-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
-        <div
-          className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--honey-gold) 0%, transparent 70%)', transform: 'translate(20%, 20%)' }}
-        />
-        <div className="dot-texture absolute inset-0 opacity-[0.04] pointer-events-none" />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="grid md:grid-cols-12 gap-12 items-center max-w-6xl">
-            <div className="md:col-span-6">
-              <span className="badge badge-tilt mb-4">
-                <span className="badge-dot" />
-                Pricing
-              </span>
-              <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05]" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-                Professional and custom, without the big upfront bill.
-              </h2>
-              <p className="text-lg mb-8" style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}>
-                A custom website usually means one of two things: thousands of dollars
-                up front at an agency, or piecing it together yourself on a DIY builder.
-                We do it a third way: one flat monthly price, built and handled for you.
-                Want your whole business run from it? Business in a Box adds Pilot Light.
-                Prefer to own it outright? You can buy it out, too.
-              </p>
-              <a
-                href="/pricing"
-                className="btn-fun group inline-flex items-center gap-2 px-8 py-4 text-lg"
-                style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
-              >
-                See pricing
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-1">
-                  <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-
-            <div className="md:col-span-6 grid sm:grid-cols-2 gap-6 tilt-alt">
-              {[
-                { name: 'Brand in a Box', price: '$100', accent: 'var(--ember-deep)', desc: 'A custom 10-page site, logo & branding, and 10 text or photo updates a week.' },
-                { name: 'Business in a Box', price: '$300', accent: 'var(--forest-green)', desc: 'Everything in Brand in a Box, plus Pilot Light, 2 add-ons, and unlimited updates & support.' },
-              ].map((plan) => (
-                <div
-                  key={plan.name}
-                  className="card-fun p-8 flex flex-col"
-                  style={{ backgroundColor: 'white', ['--shadow-color' as string]: plan.accent } as CSSProperties}
-                >
-                  <span className="text-sm font-rounded mb-2" style={{ color: 'var(--stone)' }}>{plan.name}</span>
-                  <div className="flex items-baseline gap-1 mb-4">
-                    <span className="text-5xl leading-none" style={{ color: plan.accent, fontFamily: 'var(--font-heading)' }}>{plan.price}</span>
-                    <span className="text-base font-rounded" style={{ color: 'var(--stone)' }}>/mo</span>
-                  </div>
-                  <p className="text-sm" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>{plan.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Ongoing partner — DARK */}
-      <section className="py-20 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--midnight)' }}>
-        <div
-          className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)', transform: 'translate(30%, 30%)' }}
-        />
-
         <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl">
-            <span className="badge badge-on-dark badge-tilt mb-4">
-              <span className="badge-dot" />
-              A Partner, Not a Project
-            </span>
-            <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05]" style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}>
+            <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05] text-balance" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
               The tech guy in your back pocket.
             </h2>
-            <p className="text-lg" style={{ color: 'var(--bone)', opacity: 0.75, lineHeight: '1.7' }}>
-              A lot of clients start with a website and come back when they need
-              something more — online payments, a booking system, a tool to save them
-              time, a hand with the computer at the shop. You don&apos;t have to hire anyone
-              or track down a new company every time. We already know your business, and
-              we&apos;re here for whatever comes next.
+            <p className="text-lg md:text-xl" style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}>
+              A lot of clients start with a website and come back when they need something more: online payments, a
+              booking system, a tool to save them time, a hand with the computer at the shop. We already know your
+              business, and we&apos;re here for whatever comes next.
             </p>
           </div>
         </div>
       </section>
 
-      {/* CTA — CREAM */}
-      <section className="py-20 md:py-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
+      {/* Estimate — DARK */}
+      <section className="py-20 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--midnight)' }}>
         <div
-          className="absolute top-1/2 left-1/2 w-[600px] h-[600px] rounded-full opacity-15 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)', transform: 'translate(-50%, -50%)' }}
+          className="absolute top-1/2 left-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl pointer-events-none"
+          style={{ background: 'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)', transform: 'translate(-50%, -50%)' }}
         />
 
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
-            <span className="badge badge-tilt mb-6">
-              <span className="badge-dot" />
-              Get Started
-            </span>
-            <h2 className="text-5xl md:text-7xl mb-8 leading-[1.05]" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-              Tell us what you&apos;re working on.
+            <h2 className="text-5xl md:text-7xl mb-8 leading-[1.05] text-balance" style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}>
+              Tell us how your business runs.
             </h2>
-            <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-              Whatever the digital or tech problem, tell us about your business and
-              we&apos;ll figure out how we can help.
+            <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: 'var(--bone)', opacity: 0.75, lineHeight: '1.6' }}>
+              We&apos;ll work out what to build and give you an estimate before any work starts.
             </p>
             <a
               href="/contact"
-              className="btn-fun group inline-flex items-center gap-2 px-10 py-5 text-lg"
-              style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
+              className="btn-fun btn-fun-dark group inline-flex items-center gap-2 px-10 py-5 text-lg"
+              style={{ backgroundColor: 'var(--ember-orange)', color: 'var(--midnight)' }}
             >
-              Get in Touch
+              Get an Estimate
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-1">
                 <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'FAQ | Kindling Digital',
   description:
-    "Answers about Kindling Digital's monthly plans, canceling, updates, integrations and Pilot Light.",
+    "Answers about Kindling Digital's estimates, ownership, updates, integrations and Pilot Light.",
 };
 
 export default function FaqLayout({ children }: { children: React.ReactNode }) {

@@ -52,8 +52,7 @@ export default function Footer() {
               className="text-lg mb-8 max-w-md"
               style={{ color: 'var(--bone)', opacity: 0.7, lineHeight: '1.6' }}
             >
-              Professional, custom digital technology for small businesses — websites,
-              software, and whatever else your business needs — plus a{' '}
+              Websites and software built around your business, plus a{' '}
               <em
                 style={{
                   color: 'var(--ember-orange)',

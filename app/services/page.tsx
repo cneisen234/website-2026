@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
-import { integrationPrice, integrations } from '@/lib/integrations';
+import { integrations } from '@/lib/integrations';
 
 export const metadata: Metadata = {
   title: 'Services | Kindling Digital',
   description:
-    "Custom websites, online ordering, booking, software, integrations, tech help and Pilot Light for small businesses.",
+    "Custom websites, online ordering, booking, software, integrations, tech help and Pilot Light, all built around your business.",
 };
 
 const pieces = [
@@ -16,14 +16,13 @@ const pieces = [
     dark: false,
     accent: 'var(--ember-deep)',
     tint: 'rgba(194, 65, 12, 0.1)',
-    heading: 'Your site, built from scratch.',
-    body: "Maybe you don't have a site yet, or the one you've got doesn't look like the quality of your work. We build every site by hand — no templates — made to match your brand, quick to load, and working on any device. Because it's custom, it can keep growing with your business.",
+    heading: "Designed to look like your business.",
+    body: "We start with what people already know you by, like your logo, your sign and your colors, and design the site from there. Don't have branding of your own? We'll help you with that as well and build around it. We take care of it all.",
     included: [
       'Custom design that matches your brand',
       'Logo, colors & fonts to match',
       'Fast, and works on any device',
       'Redesigns of an existing site',
-      'Business email & Google Business Profile, as Pilot Light add-ons',
       'Built so you can add to it later',
     ],
   },
@@ -34,8 +33,8 @@ const pieces = [
     dark: true,
     accent: 'var(--honey-gold)',
     tint: 'rgba(240, 185, 73, 0.16)',
-    heading: 'Take orders and bookings online.',
-    body: "When every order or booking runs through a phone call, a text, or waiting until morning, you lose customers who wanted to buy right then. Let people browse, buy, pay, and book appointments themselves — around the clock, built right into your site so it's one smooth experience.",
+    heading: "Take orders and bookings your way.",
+    body: "Your menu, your options and your schedule, right on your site. Customers order, pay and book on their own, day or night.",
     included: [
       'Online payments & checkout',
       'Online stores & ecommerce',
@@ -51,14 +50,13 @@ const pieces = [
     dark: false,
     accent: 'var(--ember-deep)',
     tint: 'rgba(194, 65, 12, 0.1)',
-    heading: 'Custom software that does the busywork.',
-    body: "Sometimes what you need doesn't exist in an off-the-shelf tool — or you're stuck doing the same job by hand every week. This is where we go past a website: custom software, web apps, and automations built around how your business actually runs, connecting the tools you already use.",
+    heading: "Software for the way you work.",
+    body: "When no app does quite what you need, we build one that does. It takes over the jobs you do by hand and works with the tools you already have.",
     included: [
       'Custom software & web applications',
       'Business automation',
       'Integrations between your tools',
       'Internal tools & dashboards',
-      'Custom digital solutions of all kinds',
     ],
   },
   {
@@ -68,10 +66,10 @@ const pieces = [
     dark: true,
     accent: 'var(--forest-green)',
     tint: 'rgba(95, 167, 119, 0.14)',
-    heading: 'A tech guy in your back pocket.',
-    body: "We don't disappear once you're live. We keep your site updated and we're around for whatever else comes up on the tech side — no employee to hire, no new company to track down every time. Just a real person who already knows your business, on call as your needs change.",
+    heading: "A tech guy in your back pocket.",
+    body: "We stick around once you're live. Chris keeps your site updated and helps with whatever else comes up, in person if you're local and remotely if you're not. You're calling someone who already knows your business.",
     included: [
-      'Ongoing website updates (unlimited on Business in a Box)',
+      'Ongoing website updates',
       'Computer & tech troubleshooting',
       'Wi-Fi & networking',
       'Software setup & training',
@@ -85,14 +83,15 @@ const pieces = [
     dark: false,
     accent: '#c2410c',
     tint: 'rgba(251, 146, 60, 0.16)',
-    heading: 'Your whole business, connected. Ask. Approve. Done.',
-    body: "Pilot Light is built into the custom website we make for you, so your website, orders, customers and tools run from one place. Ask Lena for anything in plain words, tap Allow, and it's live. It comes with Business in a Box, along with two add-ons of your choice and unlimited updates and support.",
+    heading: "Run it all from one place.",
+    body: "Pilot Light connects your website, orders, customers and tools. Ask Lena for a change in plain words, tap Allow, and it's live.",
     included: [
       'Lena: ask for anything in plain words',
       'A dashboard & iPhone app',
       'Every change waits for your OK',
       'New orders straight to your phone',
-      '2 add-ons included; more at $500 + $50/month',
+      'Add-ons for orders, bookings, email & more',
+      'Connects to tools you already use',
     ],
   },
   {
@@ -102,9 +101,9 @@ const pieces = [
     dark: true,
     accent: 'var(--honey-gold)',
     tint: 'rgba(240, 185, 73, 0.16)',
-    heading: 'Your site, connected to the services you already use.',
-    body: "Not on Pilot Light? We can still connect your custom website to the other services your business uses, from payments and bookkeeping to newsletters and shipping. Each connection is $500 to set up and $50 a month.",
-    included: [...integrations, `${integrationPrice}, for sites without Pilot Light`],
+    heading: "Keep the services you already use.",
+    body: "We can connect your register, bookkeeping, newsletter or shipping to your website. If you have Pilot Light, we can connect the tools you already use to it, too.",
+    included: integrations,
   },
 ];
 
@@ -171,14 +170,12 @@ export default function Services() {
               className="text-lg md:text-xl max-w-lg fade-in-up stagger-2"
               style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}
             >
-              Most businesses come to us for a website. Then they find out that if
-              it&apos;s digital and it&apos;s slowing them down, we can probably build the fix —
-              and stick around to keep it running. You don&apos;t have to know what you need;
-              tell us the problem and we&apos;ll sort out the technology.
+              Each of these is built around how your business runs. Start with the one you
+              need now, and we&apos;ll be here when you need the next.
             </p>
           </div>
           <div className="md:col-span-5 w-full fade-in-up stagger-3">
-          <div className="flex flex-wrap md:mb-10 md:flex-col gap-2 fade-in-up stagger-3">
+          <div className="mt-8 md:mt-0 flex flex-wrap md:mb-10 md:flex-col gap-2 fade-in-up stagger-3">
             {jumpLinks.map((item) => (
                 <a
                   key={item.label}
@@ -195,7 +192,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* THE PACKAGE — broken into its pieces */}
+      {/* SERVICES */}
       {pieces.map((piece) => (
         <section
           key={piece.id}
@@ -312,8 +309,8 @@ export default function Services() {
               Not sure what you need? That&apos;s fine.
             </h2>
             <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-              Tell us what you&apos;re trying to do and we&apos;ll figure out the right way to
-              get there — no jargon, no pressure.
+              Tell us how your business runs and what&apos;s slowing it down, and we&apos;ll tell
+              you what we&apos;d build.
             </p>
             <a
               href="/contact"

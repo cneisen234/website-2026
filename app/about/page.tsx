@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'About | Kindling Digital',
   description:
-    "Meet Chris, the software engineer behind Kindling Digital in Fairview, Michigan, building custom websites and software for small businesses.",
+    "Meet Chris, the software engineer behind Kindling Digital in Fairview, Michigan, building custom websites and software from scratch.",
 };
 
 const steps = [
@@ -92,13 +92,6 @@ export default function About() {
                     <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
-                <a
-                  href="/pricing"
-                  className="btn-fun inline-flex items-center justify-center px-8 py-4 text-lg"
-                  style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
-                >
-                  See the Packages
-                </a>
                 </div>
             </div>
           </div>
@@ -122,7 +115,7 @@ export default function About() {
           <div className="grid md:grid-cols-12 gap-12 items-center">
             {/* Photo — a tilted, taped polaroid */}
             <div className="md:col-span-5">
-              <div className="relative mx-auto max-w-sm" style={{ transform: 'rotate(-2.5deg)' }}>
+              <div className="relative mx-auto max-w-72 sm:max-w-sm" style={{ transform: 'rotate(-2.5deg)' }}>
                 <div
                   className="absolute left-1/2 -top-4 z-10 h-8 w-28 -translate-x-1/2 rotate-[-4deg]"
                   style={{ backgroundColor: 'rgba(240, 185, 73, 0.5)', boxShadow: '0 2px 6px rgba(0, 0, 0, 0.12)' }}
@@ -158,57 +151,24 @@ export default function About() {
               <div className="space-y-6 text-lg" style={{ color: 'var(--bone)', opacity: 0.8, lineHeight: '1.75' }}>
                 <p>
                   I&apos;ve spent over seven years as a software engineer, building
-                  websites, apps, and all kinds of custom tools for small companies
-                  along the way. I&apos;m passionate about small businesses and want to give
-                  them access to the kind of technology that&apos;s long been out of their
-                  reach. Why should the big guys have all the good tools when it&apos;s the
-                  everyday small business owner who needs them most? That&apos;s where I come
-                  in. I&apos;m based in Fairview, Michigan, and I work with small businesses
-                  wherever they are. Whatever the digital or tech problem, reach out — I&apos;m here to help.
+                  websites, apps, and all kinds of custom tools. I design and build
+                  every site from scratch, along with the software behind it. That
+                  includes Pilot Light, which runs a whole business from one place.
+                  I&apos;m based in Fairview, Michigan, and I work with businesses
+                  wherever they are. Whatever the digital or tech problem, reach out. I&apos;m
+                  here to help.
                 </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Why we do it this way — DARK */}
-      <section className="py-20 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--midnight)' }}>
-        <div
-          className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)' }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-3xl">
-            <span className="badge badge-on-dark badge-tilt mb-4">
-              <span className="badge-dot" />
-              Why We Do This
-            </span>
-            <h2
-              className="text-4xl md:text-6xl mb-8 leading-[1.05]"
-              style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-            >
-              Why we do it this way.
+          <div className="max-w-3xl mt-20 md:mt-28">
+            <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05]" style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}>
+              Built around your business.
             </h2>
-
-            <div className="space-y-6 text-lg" style={{ color: 'var(--bone)', opacity: 0.8, lineHeight: '1.75' }}>
-              <p>
-                For a long time, a small business had three options for technology, and
-                none of them quite fit. Hire an agency and pay a small fortune for a
-                one-off project. Piece it together yourself on a DIY platform and become
-                your own IT department. Or find a freelancer for one job and start over
-                when the next thing comes up.
-              </p>
-              <p>
-                We built Kindling to be the option in the middle: real, custom-built
-                work — the kind that&apos;d normally run thousands — made around how your
-                business actually runs, at a small-business monthly price. And an actual
-                person you can call when something changes or breaks. Not a project that
-                ends at launch, but a partner who sticks around. You focus on what you do
-                best; we handle the tech.
-              </p>
-            </div>
+            <p className="text-lg" style={{ color: 'var(--bone)', opacity: 0.8, lineHeight: '1.75' }}>
+              Every business I work with is treated like a partner. We help define your brand and configure everything around it. If you have a brand already we use it and build around your identity. We then build the tools that keep your business running. All under one roof.
+            </p>
           </div>
         </div>
       </section>

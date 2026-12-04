@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Portfolio | Kindling Digital',
   description:
-    "Custom websites Kindling Digital has built for real small businesses, from online ordering and checkout to event calendars and member directories.",
+    "Custom websites Kindling Digital has designed and built from scratch, from online ordering and checkout to event calendars and member directories.",
 };
 
 // Soady Poppers is a full custom platform — these are the real features we built.
@@ -107,31 +107,23 @@ export default function Portfolio() {
               className="text-lg md:text-xl max-w-lg fade-in-up stagger-2"
               style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}
             >
-              Real, live businesses we&apos;ve worked with — built from scratch, branding
-              and all. Take a look, then imagine what we could build for you.
+              Four businesses, each with a site designed and built around how it works.
             </p>
             </div>
             <div className="md:col-span-5 w-full fade-in-up stagger-3">
             <div className="flex flex-col gap-5 fade-in-up stagger-3">
             <a
-                  href="/pricing"
+                  href="/contact"
                   className="btn-fun group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg"
                   style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
                 >
-                  See the Packages
+                  Get in Touch
                   <svg
                     width="20" height="20" viewBox="0 0 20 20" fill="none"
                     className="transition-transform group-hover:translate-x-1"
                   >
                     <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </a>
-                <a
-                  href="/contact"
-                  className="btn-fun inline-flex items-center justify-center px-8 py-4 text-lg"
-                  style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
-                >
-                  Get in Touch
                 </a>
                 </div>
             </div>

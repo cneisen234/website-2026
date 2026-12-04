@@ -5,8 +5,15 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact | Kindling Digital',
   description:
-    "Tell Chris what your business needs. Email, call or text and hear back within 24 hours, in person if you're local or by video call.",
+    "Tell Chris about your business and get an estimate made for your project. Email, call or text and hear back within 24 hours.",
 };
+
+// No prices appear anywhere on the site: every project gets its own estimate (Chris, 2026-12-04).
+const steps = [
+  { title: 'Chris gets back to you', body: 'Within 24 hours, to set up a time to talk.' },
+  { title: 'We get to know your business', body: "You tell us how it runs, what's getting in the way and what you'd like to change." },
+  { title: 'You get your own estimate', body: "It covers what's included, what it costs and how payment works, before any work starts." },
+];
 
 export default function Contact() {
   return (
@@ -70,7 +77,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Form — PAPER */}
-      <section className="pb-8 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
+      <section className="pb-20 md:pb-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl mx-auto">
             <div
@@ -84,11 +91,32 @@ export default function Contact() {
                 Send us a message.
               </h2>
               <p className="mb-8 text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-                Tell us a bit about your business and what you need. We&apos;ll get back to
-                you within 24 hours — no pressure, no jargon.
+                Every project gets its own estimate, so tell us a bit about your business and
+                what you need.
               </p>
               <ContactForm />
             </div>
+          </div>
+
+          <div className="max-w-5xl mx-auto mt-20 md:mt-28">
+            <h2 className="text-4xl md:text-6xl mb-12 leading-[1.05]" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
+              What happens next
+            </h2>
+            <ol className="grid md:grid-cols-3 gap-10 md:gap-12">
+              {steps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="block text-6xl md:text-7xl leading-none mb-5" style={{ color: 'var(--ember-deep)', fontFamily: 'var(--font-heading)' }}>
+                    {i + 1}
+                  </span>
+                  <h3 className="text-2xl mb-3" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
+                    {step.title}
+                  </h3>
+                  <p className="text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}>
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -345,93 +373,10 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* What Happens Next */}
-      <section className="py-20 md:py-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
-        <div
-          className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-12 gap-12 mb-12">
-              <div className="md:col-span-5">
-                <h2
-                  className="text-4xl md:text-5xl leading-[1.05]"
-                  style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-                >
-                  What Happens Next
-                </h2>
-                <p
-                  className="text-lg mt-6"
-                  style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}
-                >
-                  We&apos;ll talk through what you&apos;re after and whether
-                  we&apos;re a good fit. That&apos;s it.
-                </p>
-              </div>
-
-              <div className="md:col-span-7 space-y-8 tilt-alt">
-                {[
-                  {
-                    num: '01',
-                    title: "We'll get back to you within 24 hours",
-                    body: "Usually much faster. If you're in a hurry, just text.",
-                  },
-                  {
-                    num: '02',
-                    title: "We'll set up a time to talk",
-                    body: 'Phone, video, or in person if you\'re local. Whatever\'s easiest.',
-                  },
-                  {
-                    num: '03',
-                    title: 'We\'ll figure out if we can help',
-                    body: "You'll walk us through what you're trying to do, and we'll be straight with you about whether we're the right fit.",
-                  },
-                ].map((item, idx) => (
-                  <div
-                    key={item.num}
-                    className="card-fun group relative p-6"
-                    style={{ backgroundColor: 'white' }}
-                  >
-                    <div className="flex items-start gap-5">
-                      <span
-                        className="text-4xl leading-none shrink-0"
-                        style={{
-                          color: ['var(--ember-deep)', 'var(--honey-gold)', 'var(--forest-green)'][idx],
-                          opacity: 0.75,
-                          fontFamily: 'var(--font-heading)',
-                        }}
-                      >
-                        {item.num}
-                      </span>
-                      <div className="flex-1">
-                        <h3
-                          className="text-xl mb-2"
-                          style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-                        >
-                          {item.title}
-                        </h3>
-                        <p style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-                          {item.body}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Teaser — DARK closing strip */}
+      {/* FAQ Teaser — CREAM closing strip */}
       <section
         className="py-20 md:py-24 relative overflow-hidden"
-        style={{ backgroundColor: 'var(--midnight)' }}
+        style={{ backgroundColor: 'var(--warm-cream)' }}
       >
         <div
           className="absolute top-1/2 left-1/2 w-[700px] h-[700px] rounded-full opacity-20 blur-3xl pointer-events-none"
@@ -444,27 +389,27 @@ export default function Contact() {
 
         <div className="container mx-auto px-4 relative">
           <div className="max-w-4xl mx-auto text-center">
-            <span className="badge badge-on-dark badge-tilt mb-4">
+            <span className="badge badge-tilt mb-4">
               <span className="badge-dot" />
               Still Curious
             </span>
             <h2
               className="text-3xl md:text-5xl mb-6 leading-[1.1]"
-              style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
+              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
             >
               Have questions first?
             </h2>
             <p
               className="text-lg md:text-xl mb-10 max-w-2xl mx-auto"
-              style={{ color: 'var(--bone)', opacity: 0.7, lineHeight: '1.6' }}
+              style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}
             >
-              Common questions about pricing, timelines, and how everything
+              Common questions about estimates, timelines, and how everything
               works — all answered on the FAQ page.
             </p>
             <a
               href="/faq"
-              className="btn-fun btn-fun-dark group inline-flex items-center gap-2 px-8 py-4 text-lg"
-              style={{ backgroundColor: 'var(--bone)', color: 'var(--midnight)' }}
+              className="btn-fun group inline-flex items-center gap-2 px-8 py-4 text-lg"
+              style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
             >
               View FAQ
               <svg

@@ -21,43 +21,37 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'Do you only build websites?',
         answer:
-          "No — a website is just where most people start. We also build online ordering and payments, booking systems, custom software, automations, and integrations, and we handle the everyday tech side once you're up and running. You don't even need a full website plan; smaller custom work and tech help are billed hourly at $100. Tell us what's not working and we'll figure out the fix.",
+          "No — a website is just where most people start. We also build online ordering and payments, booking systems, custom software, automations, and integrations, and we handle the everyday tech side once you're up and running. Tell us what's not working and we'll figure out the fix.",
       },
       {
-        question: 'How does the monthly price work?',
+        question: 'How much does it cost?',
         answer:
-          "It's a flat monthly fee that covers everything in your plan — your website, branding, and the recurring stuff that keeps it all running, like your domain and hosting. Instead of paying a few thousand upfront for a site, you pay monthly and we keep it going. Anything outside your plan is $100 an hour, and on Business in a Box new business features usually come as Pilot Light add-ons.",
+          "Every project is different, so each one gets its own estimate. Tell us what you need and we'll work out the scope and the cost with you before any work starts.",
       },
       {
-        question: 'Is there a contract or minimum?',
+        question: 'How do payments and terms work?',
         answer:
-          "No. It's month to month and you can cancel whenever you want.",
-      },
-      {
-        question: 'Do I pay anything upfront?',
-        answer:
-          "There's no deposit, and you're not charged your first month until your website is actually live.",
+          "They're spelled out in your estimate, so you know what's due and when before you say yes.",
       },
     ],
   },
   {
     label: '02',
-    title: 'Canceling & ownership',
+    title: 'Ownership',
     items: [
       {
-        question: 'What happens if I cancel?',
-        answer:
-          "You can cancel anytime. Your brand packet — the logo, colors, and fonts — is yours to keep forever, and so is your domain, as long as you cover the renewal fees from there on. The website and the other services come down at the end of your last billing cycle, the same way any subscription works.",
-      },
-      {
-        question: 'Can I keep my website if I stop?',
-        answer:
-          "Yes. There's a one-time buyout: $6,000 for a 10-page site, handed over to you. Once it's bought out, the site is yours. A buyout doesn't include Pilot Light or ongoing support, and changes after handoff are $100 an hour.",
+        question: 'Do I own my website?',
+        answer: "Yes. Once it's paid for, it's yours.",
       },
       {
         question: 'Do I own my logo and branding?',
         answer:
-          "Yes. Once your branding is defined, it's yours to keep even after you cancel.",
+          "Yes. Once your branding is defined, the logo, colors and fonts are yours to keep, even if we stop working together.",
+      },
+      {
+        question: 'Do I keep my domain?',
+        answer:
+          "Yes. If we stop working together, it's yours as long as you cover the renewal fees from there on.",
       },
     ],
   },
@@ -73,12 +67,12 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'What if I already have a logo or branding?',
         answer:
-          "Happy to use it, however we'd at least like to take a look, since branding is worth refreshing every so often and it's already part of the plan — a good chance to update it. But if you love what you've got, we'll build with it.",
+          "Happy to use it, however we'd at least like to take a look, since branding is worth refreshing every so often and it's already part of the project — a good chance to update it. But if you love what you've got, we'll build with it.",
       },
       {
         question: 'What if I only need a couple pages?',
         answer:
-          "The page count is a ceiling, not a target. The price is flat whether you use two pages or all ten. Need more than ten? Each extra page is $20 a month.",
+          "That's fine. Your estimate is based on what you need.",
       },
     ],
   },
@@ -89,12 +83,12 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'What counts as an update?',
         answer:
-          "Text and photo updates on your site — swapping wording, switching out images, that kind of thing. Brand in a Box includes 10 of those a week. Business in a Box covers unlimited updates and support for everything you already have, including your Pilot Light add-ons. Anything new, like a new feature, is $100 an hour or a Pilot Light add-on.",
+          "Text and photo updates on your site — swapping wording, switching out images, that kind of thing. Anything new, like a new feature, gets its own estimate.",
       },
       {
         question: 'Can you connect my site to the other services I use?',
         answer:
-          "Yes. If you're not on Pilot Light, we can connect your custom website to the services you already use, like your payment system, bookkeeping or email newsletter. Each connection is $500 to set up and $50 a month. On Business in a Box, Pilot Light handles these through its add-ons.",
+          "Yes. We can connect your website to the services you already use, like your payment system, bookkeeping or email newsletter. If you have Pilot Light, we can connect your existing tools to it too, so you can keep using them.",
       },
       {
         question: 'Can you help with computer or tech problems too?',
@@ -104,7 +98,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "What if I'm not sure what I need?",
         answer:
-          "That's part of the process — you don't need to arrive with a technical spec. Tell us what you're trying to do and we'll be straight with you about what makes sense: which plan fits, whether it's a bit of hourly work, or a larger custom build we'd scope and quote up front.",
+          "That's part of the process — you don't need to arrive with a technical spec. Tell us what you're trying to do and we'll be straight with you about what makes sense, then put together an estimate.",
       },
     ],
   },
@@ -115,7 +109,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'What is Pilot Light?',
         answer:
-          "It's the software built into your custom website with Business in a Box, so your website, orders, customers and tools run from one place. You ask Lena questions or tell her what to change in plain words, and she prepares it for you to approve. There's a dashboard and an iPhone app.",
+          "It's the software built into your custom website, so your website, orders, customers and tools run from one place. You ask Lena questions or tell her what to change in plain words, and she prepares it for you to approve. There's a dashboard and an iPhone app.",
       },
       {
         question: 'Will Lena change things without asking me?',
@@ -123,14 +117,14 @@ const faqGroups: FaqGroup[] = [
           "No. Every change shows up as a card with exactly what will change, and nothing happens until you tap Allow. Pilot Light also checks each change before it runs and verifies it afterward.",
       },
       {
-        question: 'What are add-ons, and what do they cost?',
+        question: 'What are add-ons?',
         answer:
-          "Add-ons are what Pilot Light runs for you — things like online orders, bookings, business email with Google Workspace, reviews, events, or your Google Business Profile. Business in a Box includes two of your choice. Each one after that is $500 to set up and $50 a month. Prices can vary by add-on, depending on how much you use it and whether it needs another add-on to work.",
+          "Add-ons are what Pilot Light runs for you — things like online orders, bookings, business email with Google Workspace, reviews, events, or your Google Business Profile. The ones you choose are part of your estimate.",
       },
       {
         question: 'Is there a limit on how much I can use Lena?',
         answer:
-          "Lena comes with a generous monthly allowance that covers normal use. If your business needs more, there are higher levels at +$20 or +$50 a month, and we'll let you know well before you get close.",
+          "Lena comes with a generous monthly allowance that covers normal use. If your business needs more, there are higher levels, and we'll let you know well before you get close.",
       },
       {
         question: 'Does it work on my phone?',
@@ -287,13 +281,6 @@ export default function FAQ() {
                     <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
-                <a
-                  href="/pricing"
-                  className="btn-fun inline-flex items-center justify-center px-8 py-4 text-lg"
-                  style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
-                >
-                  See the Packages
-                </a>
                 </div>
             </div>
           </div>
@@ -375,7 +362,7 @@ export default function FAQ() {
               style={{ color: 'var(--bone)', opacity: 0.7, lineHeight: '1.6' }}
             >
               Just reach out — we&apos;re happy to answer anything else you&apos;re wondering
-              about, no commitment required.
+              about.
             </p>
             <a
               href="/contact"
