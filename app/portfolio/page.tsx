@@ -29,7 +29,7 @@ const fiBuilt = [
   'Built from scratch',
 ];
 
-// Oscoda County Chamber — the volunteer-run chamber of commerce in Mio, Michigan.
+// Oscoda County Chamber — the chamber of commerce in Mio, Michigan.
 const chamberBuilt = [
   'Events calendar',
   'Member directory',
@@ -279,10 +279,10 @@ export default function Portfolio() {
               >
                 Upcoming events, a directory of local businesses linked to their own sites, and a
                 guide to the river, trails and birding —{' '}
-                <span style={{ color: 'var(--honey-gold)' }}>built for a volunteer-run chamber.</span>
+                <span style={{ color: 'var(--honey-gold)' }}>built for Oscoda County.</span>
               </p>
               <p className="text-lg mb-8" style={{ color: 'var(--bone)', opacity: 0.75, lineHeight: '1.75' }}>
-                The Chamber of Commerce for Oscoda County is a volunteer-run nonprofit in Mio,
+                The Chamber of Commerce for Oscoda County is a nonprofit in Mio,
                 Michigan that promotes the county&apos;s businesses and events. We built the site
                 from scratch around their seal — the AuSable River, the trails, the Kirtland&apos;s
                 Warbler and the north woods — and styled the events after their own flyers.
