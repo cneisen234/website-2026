@@ -1,24 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Fredoka, Inter_Tight } from "next/font/google";
+import { Fraunces, Inter_Tight } from "next/font/google";
 import { connection } from "next/server";
 import { LenaForCustomers } from "@/lib/pilot-light";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { siteUrl } from "@/lib/site";
 
 // Warm, characterful serif for headlines — friendly where Instrument Serif was formal
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
+  axes: ["opsz"], // finer letterforms at headline size
   variable: "--font-heading",
-});
-
-// Rounded, approachable sans for the brand name, badges, and buttons
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-rounded",
 });
 
 const interTight = Inter_Tight({
@@ -27,6 +21,10 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: "Kindling Digital",
+  appleWebApp: { title: "Kindling Digital" },
+  openGraph: { siteName: "Kindling Digital" },
   title: "Kindling Digital — Websites & software built around your business",
   description:
     "Custom websites, software and tech support built around how your business runs. Based in Fairview, Michigan.",
@@ -45,7 +43,7 @@ const businessSchema = {
   "@type": "ProfessionalService",
   name: "Kindling Digital",
   url: "https://www.kindlingdigital.org",
-  logo: "https://www.kindlingdigital.org/transparent_logo.webp",
+  logo: "https://www.kindlingdigital.org/kindling-flame.webp",
   email: "chris@kindlingdigital.org",
   telephone: "+1-701-429-4837",
   address: {
@@ -74,7 +72,7 @@ export default async function RootLayout({
   await connection();
   return (
     <html lang="en">
-      <body className={`${interTight.variable} ${fraunces.variable} ${fredoka.variable} flex flex-col min-h-screen`}>
+      <body className={`${interTight.variable} ${fraunces.variable} flex flex-col min-h-screen`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}

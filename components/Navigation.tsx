@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { navItems, isGroup } from '@/lib/nav';
+import { Flame } from './Flame';
+import Wordmark from './Wordmark';
 
 /** The phone menu's category steps, in milliseconds: the others fade, it slides, then its links appear. */
 const FADE_MS = 300;
@@ -79,11 +80,15 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // The open phone menu locks the page and closes on Escape
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
     };
   }, [isOpen]);
 
@@ -93,48 +98,31 @@ export default function Navigation() {
         className="sticky top-0 z-50 transition-all"
         style={{
           backgroundColor: scrolled
-            ? 'rgba(245, 241, 235, 0.85)'
+            ? 'rgba(245, 241, 235, 0.92)'
             : 'var(--warm-cream)',
           backdropFilter: scrolled ? 'blur(12px)' : 'none',
           WebkitBackdropFilter: scrolled ? 'blur(12px)' : 'none',
           borderBottom: scrolled
-            ? '1px solid rgba(194, 65, 12, 0.12)'
+            ? '1px solid rgba(28, 25, 23, 0.1)'
             : '1px solid transparent',
         }}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-18 py-4">
+        <div className="wrap">
+          <div className="flex items-center justify-between h-[72px]">
             {/* Logo / wordmark */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 group"
+              className="flex items-center"
               onClick={() => setIsOpen(false)}
             >
-              <Image
-                src="/transparent_logo.webp"
-                sizes="48px"
-                alt="Kindling Digital"
-                width={1024}
-                height={1536}
-                className="h-10 w-auto transition-transform group-hover:rotate-6"
-                priority
-              />
-              <span
-                className="text-xl tracking-tight"
-                style={{
-                  color: 'var(--charcoal)',
-                  fontFamily: 'var(--font-heading)',
-                }}
-              >
-                Kindling Digital
-              </span>
+              <Wordmark className="text-[1.6rem] lg:text-[1.75rem]" />
             </Link>
 
             {/* Desktop nav links */}
             <ul ref={menuRef} className="hidden md:flex items-center gap-1">
               {navItems.map((item) => {
                 if (isGroup(item)) {
-                  const isActive = item.children.some((c) => c.href === pathname);
+                  const isActive = item.children.some((c) => pathname.startsWith(c.href));
                   const isOpenGroup = openGroup === item.label;
                   return (
                     <li key={item.label} className="relative">
@@ -142,26 +130,25 @@ export default function Navigation() {
                         type="button"
                         aria-expanded={isOpenGroup}
                         onClick={() => setOpenGroup(isOpenGroup ? null : item.label)}
-                        className="relative inline-flex items-center gap-1 px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
-                        style={{ color: isActive ? 'var(--ember-deep)' : 'var(--charcoal)' }}
+                        className="relative inline-flex items-center gap-1 px-4 py-2 font-medium transition-colors hover:text-[var(--ember-deep)]"
                       >
                         {item.label}
+                        {isActive ? <Flame className="absolute left-1/2 -translate-x-1/2 -bottom-2 h-3 text-[var(--ember-deep)]" /> : null}
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="transition-transform" style={{ transform: isOpenGroup ? 'rotate(180deg)' : 'none' }}>
                           <path d="M3 4.5l3 3 3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </button>
                       {isOpenGroup ? (
                         <ul
-                          className="absolute right-0 top-full mt-2 min-w-[180px] rounded-2xl py-2"
-                          style={{ backgroundColor: 'white', border: '2px solid var(--charcoal)', boxShadow: '6px 7px 0 rgba(194, 65, 12, 0.85)' }}
+                          className="absolute right-0 top-full mt-2 min-w-[190px] rounded-[18px_4px_18px_18px] bg-white py-2 shadow-[0_20px_44px_-16px_rgba(28,25,23,0.35)]"
                         >
                           {item.children.map((child) => (
                             <li key={child.href}>
                               <Link
                                 href={child.href}
                                 onClick={() => setOpenGroup(null)}
-                                className="block px-5 py-2.5 text-sm font-medium transition-colors hover:bg-[rgba(194,65,12,0.08)]"
-                                style={{ color: pathname === child.href ? 'var(--ember-deep)' : 'var(--charcoal)' }}
+                                aria-current={pathname === child.href ? 'page' : undefined}
+                                className="block px-5 py-2.5 font-medium transition-colors hover:bg-[var(--warm-cream)] aria-[current]:text-[var(--ember-deep)]"
                               >
                                 {child.label}
                               </Link>
@@ -177,25 +164,11 @@ export default function Navigation() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="relative px-4 py-2 text-sm font-medium transition-colors group"
-                      style={{
-                        color: isActive ? 'var(--ember-deep)' : 'var(--charcoal)',
-                      }}
+                      className="relative px-4 py-2 font-medium transition-colors hover:text-[var(--ember-deep)]"
+                      aria-current={isActive ? 'page' : undefined}
                     >
                       {item.label}
-                      <span
-                        className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1 h-1 rounded-full transition-opacity"
-                        style={{
-                          backgroundColor: 'var(--ember-deep)',
-                          opacity: isActive ? 1 : 0,
-                        }}
-                      />
-                      <span
-                        className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1 h-1 rounded-full opacity-0 group-hover:opacity-50 transition-opacity"
-                        style={{
-                          backgroundColor: 'var(--ember-deep)',
-                        }}
-                      />
+                      {isActive ? <Flame className="absolute left-1/2 -translate-x-1/2 -bottom-2 h-3 text-[var(--ember-deep)]" /> : null}
                     </Link>
                   </li>
                 );
@@ -205,37 +178,18 @@ export default function Navigation() {
             {/* Desktop CTA */}
             <Link
               href="/contact"
-              className="btn-fun group hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm"
-              style={{
-                backgroundColor: 'var(--ember-deep)',
-                color: 'var(--bone)',
-              }}
+              className="btn btn-small site-nav-talk"
             >
-              Let&apos;s Talk
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="transition-transform group-hover:translate-x-0.5"
-              >
-                <path
-                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              Let&apos;s talk
             </Link>
 
             {/* Hamburger — mobile only */}
             <button
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-full transition-colors"
+              className="md:hidden relative w-11 h-11 -mr-2 flex items-center justify-center rounded-full transition-colors"
               style={{
                 backgroundColor: isOpen
                   ? 'var(--charcoal)'
-                  : 'rgba(194, 65, 12, 0.1)',
+                  : 'transparent',
               }}
               onClick={() => {
                 setIsOpen(!isOpen);
@@ -282,24 +236,6 @@ export default function Navigation() {
         }`}
         style={{ backgroundColor: 'var(--midnight)' }}
       >
-        {/* Ambient glow inside overlay */}
-        <div
-          className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-25 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(30%, -30%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-15 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-30%, 30%)',
-          }}
-        />
-
         <div className="relative h-full flex flex-col pt-24 pb-12 px-6">
           {/* Mobile nav links */}
           <nav className="flex-1 flex flex-col justify-center">
@@ -320,7 +256,7 @@ export default function Navigation() {
                   transition: `opacity ${FADE_MS}ms ease, transform ${FADE_MS}ms ease`,
                 };
                 if (isGroup(item)) {
-                  const isActive = item.children.some((c) => c.href === pathname);
+                  const isActive = item.children.some((c) => pathname.startsWith(c.href));
                   return (
                     <li
                       key={item.label}
@@ -344,7 +280,7 @@ export default function Navigation() {
                       >
                         <span
                           className="text-4xl tracking-tight transition-colors"
-                          style={{ color: isActive || chosen ? 'var(--ember-orange)' : 'var(--bone)', fontFamily: 'var(--font-heading)', fontStyle: isActive ? 'italic' : 'normal' }}
+                          style={{ color: isActive || chosen ? 'var(--ember-orange)' : 'var(--bone)', fontFamily: 'var(--font-heading)', fontWeight: 600 }}
                         >
                           {item.label}
                         </span>
@@ -357,7 +293,7 @@ export default function Navigation() {
                         aria-hidden={!shown}
                         className="absolute left-0 top-full w-full pl-5 space-y-1"
                         style={{
-                          borderLeft: '2px solid rgba(251, 146, 60, 0.35)',
+                          borderLeft: '2px solid rgba(245, 241, 235, 0.25)',
                           opacity: shown ? 1 : 0,
                           transform: shown ? 'translateY(0)' : 'translateY(-8px)',
                           visibility: shown ? 'visible' : 'hidden',
@@ -400,7 +336,7 @@ export default function Navigation() {
                         style={{
                           color: isActive ? 'var(--ember-orange)' : 'var(--bone)',
                           fontFamily: 'var(--font-heading)',
-                          fontStyle: isActive ? 'italic' : 'normal',
+                          fontWeight: 600,
                         }}
                       >
                         {item.label}
@@ -414,32 +350,13 @@ export default function Navigation() {
           </nav>
 
           {/* CTA at bottom of mobile menu */}
-          <div className="pt-8" style={{ borderTop: '1px solid rgba(251, 146, 60, 0.2)' }}>
+          <div className="pt-8" style={{ borderTop: '1px solid rgba(245, 241, 235, 0.18)' }}>
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="btn-fun btn-fun-dark group flex items-center justify-center gap-2 w-full px-6 py-4 text-lg"
-              style={{
-                backgroundColor: 'var(--ember-orange)',
-                color: 'var(--midnight)',
-              }}
+              className="btn btn-ember w-full"
             >
-              Let&apos;s Talk
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="transition-transform group-hover:translate-x-1"
-              >
-                <path
-                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              Let&apos;s talk
             </Link>
 
             {/* Contact info inside mobile menu */}

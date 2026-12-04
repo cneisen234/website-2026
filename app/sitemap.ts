@@ -2,8 +2,8 @@
 // reads them as Lena's knowledge. The API is left out.
 
 import type { MetadataRoute } from "next";
-
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.kindlingdigital.org").replace(/\/+$/, "");
+import { siteUrl } from "@/lib/site";
+import { projects } from "@/lib/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,11 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pilot-light",
     "/about",
     "/portfolio",
+    ...projects.map((p) => `/portfolio/${p.id}`),
     "/reviews",
     "/faq",
     "/contact",
     "/privacy",
     "/terms",
     "/client-data-agreement",
-  ].map((path) => ({ url: `${SITE_URL}${path}` }));
+  ].map((path) => ({ url: `${siteUrl}${path}` }));
 }

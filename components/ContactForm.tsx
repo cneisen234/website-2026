@@ -2,7 +2,6 @@
 
 import Script from 'next/script';
 import { useState } from 'react';
-import type { CSSProperties } from 'react';
 
 // reCAPTCHA v3 runs invisibly: on submit we ask Google for a token tied to the
 // "contact" action, then send it to /api/contact where the score is verified.
@@ -25,6 +24,7 @@ const INTERESTS = [
   'Booking system',
   'Integrations',
   'Custom software / automation',
+  'Pilot Light',
   'Tech help & support',
   'Something else / not sure',
 ];
@@ -39,27 +39,22 @@ function getToken(): Promise<string> {
   });
 }
 
-const fieldStyle: CSSProperties = {
-  width: '100%',
-  borderRadius: '0.9rem',
-  border: '2px solid rgba(28, 25, 23, 0.15)',
-  backgroundColor: 'var(--paper)',
-  padding: '0.75rem 1rem',
-  color: 'var(--charcoal)',
-  fontSize: '1rem',
-  fontFamily: 'var(--font-body)',
-};
-
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const [tried, setTried] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.checkValidity()) {
+      setTried(true);
+      form.querySelector<HTMLElement>(':invalid')?.focus();
+      return;
+    }
     setError('');
     setStatus('submitting');
 
-    const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
 
     const payload = {
@@ -88,7 +83,7 @@ export default function ContactForm() {
       if (!res.ok || !body.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
 
       setStatus('success');
-      form.reset();
+      setTried(false);
     } catch (err) {
       setStatus('error');
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
@@ -97,29 +92,10 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="text-center py-10">
-        <div
-          className="w-16 h-16 rounded-full mx-auto flex items-center justify-center"
-          style={{ backgroundColor: 'var(--ember-deep)', color: 'white' }}
-        >
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <h3 className="mt-5 text-3xl" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-          Message sent!
-        </h3>
-        <p className="mt-3 text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-          Thanks for reaching out — we&apos;ll get back to you within 24 hours, usually much sooner.
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus('idle')}
-          className="btn-fun mt-8 inline-flex items-center justify-center px-6 py-3"
-          style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
-        >
-          Send another
-        </button>
+      <div className="reach-sent" role="status">
+        <h2>Message sent!</h2>
+        <p>We&apos;ll get back to you within 24 hours.</p>
+        <button type="button" onClick={() => setStatus('idle')} className="btn btn-line">Send another</button>
       </div>
     );
   }
@@ -130,42 +106,33 @@ export default function ContactForm() {
         <Script src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`} strategy="afterInteractive" />
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid sm:grid-cols-2 gap-5">
-          <label className="block">
-            <Label>Name</Label>
-            <input name="name" type="text" required autoComplete="name" placeholder="Jane Smith" style={fieldStyle} />
-          </label>
-          <label className="block">
-            <Label>Email</Label>
-            <input name="email" type="email" required autoComplete="email" placeholder="you@email.com" style={fieldStyle} />
-          </label>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-5">
-          <label className="block">
-            <Label>Phone (optional)</Label>
-            <input name="phone" type="tel" autoComplete="tel" placeholder="(555) 123-4567" style={fieldStyle} />
-          </label>
-          <label className="block">
-            <Label>What can we help with?</Label>
-            <select name="interest" defaultValue={INTERESTS[0]} style={fieldStyle}>
-              {INTERESTS.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <label className="block">
-          <Label>Tell us about your business</Label>
-          <textarea
-            name="message"
-            required
-            rows={5}
-            placeholder="A little about your business and what you're trying to do..."
-            style={fieldStyle}
-          />
+      <form onSubmit={handleSubmit} noValidate data-tried={tried || undefined} className="reach-form">
+        <label>
+          Name
+          <input name="name" type="text" required autoComplete="name" aria-describedby="name-error" />
+          <span id="name-error">Please add your name.</span>
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" autoComplete="email" aria-describedby="email-error" />
+          <span id="email-error">Please add an email we can reply to.</span>
+        </label>
+        <label>
+          Phone (optional)
+          <input name="phone" type="tel" autoComplete="tel" />
+        </label>
+        <label>
+          What can we help with?
+          <select name="interest" defaultValue={INTERESTS[0]}>
+            {INTERESTS.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+        </label>
+        <label className="reach-wide">
+          Tell us about your business
+          <textarea name="message" required rows={6} aria-describedby="message-error" />
+          <span id="message-error">Please tell us a little about your business.</span>
         </label>
 
         {/* Honeypot — visually hidden; bots fill it, humans don't. */}
@@ -176,56 +143,18 @@ export default function ContactForm() {
           </label>
         </div>
 
-        {status === 'error' && (
-          <p
-            className="text-sm rounded-xl px-4 py-3"
-            style={{ backgroundColor: 'rgba(234, 55, 2, 0.1)', color: 'var(--ember-deep)', fontWeight: 600 }}
-            role="alert"
-          >
-            {error}
-          </p>
-        )}
+        {status === 'error' && <p className="reach-wide reach-error" role="alert">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={status === 'submitting'}
-          className="btn-fun group inline-flex items-center justify-center gap-2 w-full px-8 py-4 text-lg"
-          style={{
-            backgroundColor: 'var(--ember-deep)',
-            color: 'var(--bone)',
-            ...(status === 'submitting' ? { opacity: 0.7 } : {}),
-          }}
-        >
+        <button type="submit" disabled={status === 'submitting'} className="btn btn-ember reach-wide">
           {status === 'submitting' ? 'Sending…' : 'Send message'}
-          {status !== 'submitting' && (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform group-hover:translate-x-1">
-              <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          )}
         </button>
 
-        {!SITE_KEY && (
-          <p className="text-xs text-center" style={{ color: 'var(--stone)' }}>
-            Spam protection keys not yet configured — the form won&apos;t send until they&apos;re set.
-          </p>
-        )}
-
-        <p className="text-xs text-center leading-relaxed" style={{ color: 'var(--stone)' }}>
+        <p className="reach-wide reach-small">
           Protected by reCAPTCHA. The Google{' '}
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">Privacy Policy</a>{' '}
-          and{' '}
-          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">Terms of Service</a>{' '}
-          apply.
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and{' '}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.
         </p>
       </form>
     </>
-  );
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="block mb-1.5 text-sm font-rounded" style={{ color: 'var(--charcoal)', fontWeight: 500 }}>
-      {children}
-    </span>
   );
 }

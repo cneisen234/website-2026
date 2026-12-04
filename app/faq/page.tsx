@@ -1,21 +1,19 @@
-'use client';
+import type { Metadata } from 'next';
+import { burn, Flame, RisingFlame } from '@/components/Flame';
+import StartSection from '@/components/StartSection';
+import { kindlingColors, pilotColors } from '@/lib/work';
 
-import { useState } from 'react';
-
-type FaqItem = {
-  question: string;
-  answer: string;
+export const metadata: Metadata = {
+  title: 'FAQ | Kindling Digital',
+  description:
+    "Answers about Kindling Digital's estimates, ownership, updates, integrations and Pilot Light.",
 };
 
-type FaqGroup = {
-  label: string;
-  title: string;
-  items: FaqItem[];
-};
+type Group = { id: string; title: string; items: { question: string; answer: string }[] };
 
-const faqGroups: FaqGroup[] = [
+const groups: Group[] = [
   {
-    label: '01',
+    id: 'how-it-works',
     title: 'How it works',
     items: [
       {
@@ -36,7 +34,7 @@ const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    label: '02',
+    id: 'ownership',
     title: 'Ownership',
     items: [
       {
@@ -56,7 +54,7 @@ const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    label: '03',
+    id: 'building',
     title: 'Building your site',
     items: [
       {
@@ -77,7 +75,7 @@ const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    label: '04',
+    id: 'once-youre-up',
     title: "Once you're up",
     items: [
       {
@@ -93,7 +91,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: 'Can you help with computer or tech problems too?',
         answer:
-          "That's the idea — you've got a tech guy in your back pocket. If you're in our area we'll come out in person; if you're farther off or just prefer it, we can hop on a call and help remotely.",
+          "Yes. If you're in our area we'll come out in person; if you're farther off or just prefer it, we can hop on a call and help remotely.",
       },
       {
         question: "What if I'm not sure what I need?",
@@ -103,7 +101,7 @@ const faqGroups: FaqGroup[] = [
     ],
   },
   {
-    label: '05',
+    id: 'pilot-light',
     title: 'Pilot Light',
     items: [
       {
@@ -135,260 +133,62 @@ const faqGroups: FaqGroup[] = [
   },
 ];
 
-function FaqAccordion({ item, isOpen, onToggle }: { item: FaqItem; isOpen: boolean; onToggle: () => void }) {
-  return (
-    <div
-      className="rounded-2xl overflow-hidden transition-all"
-      style={{
-        backgroundColor: isOpen ? 'var(--warm-cream)' : 'white',
-        border: `2px solid ${isOpen ? 'var(--ember-deep)' : 'rgba(28, 25, 23, 0.12)'}`,
-        boxShadow: isOpen ? '5px 5px 0 rgba(194, 65, 12, 0.85)' : '3px 3px 0 rgba(28, 25, 23, 0.05)',
-      }}
-    >
-      <button
-        onClick={onToggle}
-        className="w-full text-left p-6 md:p-7 flex items-center gap-6 transition-colors cursor-pointer"
-        aria-expanded={isOpen}
-      >
-        <h3
-          className="text-lg md:text-xl flex-1 transition-colors"
-          style={{
-            color: 'var(--charcoal)',
-            fontFamily: 'var(--font-heading)',
-          }}
-        >
-          {item.question}
-        </h3>
-        <div
-          className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all"
-          style={{
-            backgroundColor: isOpen ? 'var(--ember-deep)' : 'rgba(194, 65, 12, 0.1)',
-            border: '2px solid var(--charcoal)',
-          }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 18 18"
-            fill="none"
-            className="transition-transform"
-            style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
-          >
-            <path
-              d="M9 3v12M3 9h12"
-              stroke={isOpen ? 'var(--bone)' : 'var(--ember-deep)'}
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-      </button>
-      <div
-        className="grid transition-all duration-300 ease-out"
-        style={{
-          gridTemplateRows: isOpen ? '1fr' : '0fr',
-        }}
-      >
-        <div className="overflow-hidden">
-          <div
-            className="px-6 md:px-7 pb-6 md:pb-7 pt-0"
-            style={{
-              color: 'var(--ash-gray)',
-              lineHeight: '1.75',
-              maxWidth: '52rem',
-            }}
-          >
-            {item.answer}
-          </div>
-        </div>
-      </div>
+/** One set of questions. Opening a question lights its flame. */
+const Questions = ({ group }: { group: Group }) => (
+  <section id={group.id} className="wrap faq-group">
+    <h2>{group.title}</h2>
+    <div>
+      {group.items.map((item) => (
+        <details key={item.question} name="faq">
+          <summary>
+            <Flame />
+            {item.question}
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
     </div>
-  );
-}
+  </section>
+);
 
 export default function FAQ() {
-  const [openId, setOpenId] = useState<string | null>(null);
-
+  const pilot = groups.find((g) => g.id === 'pilot-light')!;
   return (
-    <main className="min-h-screen overflow-hidden" style={{ backgroundColor: 'var(--warm-cream)' }}>
-      {/* Hero Section */}
-      <section className="relative">
-        {/* Ambient background glow */}
-        <div
-          className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)',
-            transform: 'translate(20%, -30%)',
-          }}
-        />
-
-        {/* Warm dotted texture */}
-        <div className="dot-texture absolute inset-0 opacity-[0.04] pointer-events-none" />
-
-        {/* Floating spark doodle */}
-        <svg className="absolute top-24 right-[12%] hidden lg:block pointer-events-none" width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z" fill="var(--honey-gold)" />
-        </svg>
-
-        <div className="container mx-auto px-4 py-20 md:py-28 relative">
-          <div className="grid md:grid-cols-12 items-center">
-            <div className="md:col-span-7">
-
-          <h1
-              className="mb-8 fade-in-up stagger-1"
-              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-            >
-              <span className="block text-4xl md:text-6xl leading-[1.05]">Frequently asked</span>
-              <span
-                className="block italic text-6xl md:text-8xl leading-[0.95] mt-1"
-                style={{ color: 'var(--ember-deep)' }}
-              >
-                <span className="relative inline-block">
-                  Questions
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    height="14"
-                    viewBox="0 0 200 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      className="draw-stroke"
-                      pathLength={1}
-                      d="M2 8 Q 50 2, 100 6 T 198 4"
-                      stroke="var(--ember-deep)"
-                      strokeWidth="3"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </h1>
-          </div>
-          <div className="md:col-span-5 w-full fade-in-up stagger-3">
-            <div className="flex flex-col gap-5 fade-in-up stagger-3">
-            <a
-                  href="/contact"
-                  className="btn-fun group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg"
-                  style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
-                >
-                  Get in Touch
-                  <svg
-                    width="20" height="20" viewBox="0 0 20 20" fill="none"
-                    className="transition-transform group-hover:translate-x-1"
-                  >
-                    <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-                </div>
+    <main className="page">
+      <section className="serve-hero faq-hero" style={burn(kindlingColors)}>
+        <div className="wrap serve-hero-top">
+          <h1 className="display">Frequently asked questions</h1>
+        </div>
+        <div className="serve-names">
+          <div className="wrap serve-names-grid">
+            <div className="serve-built">
+              <RisingFlame />
             </div>
+            <nav aria-label="Questions">
+              <ul>
+                {groups.map((g) => (
+                  <li key={g.id}>
+                    <a href={`#${g.id}`}>{g.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
 
-      {/* FAQ Items */}
-      <section className="py-20 md:py-32 relative" style={{ backgroundColor: 'white' }}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto space-y-20 md:space-y-24">
-            {faqGroups.map((group, gi) => (
-              <div key={group.label} className="grid md:grid-cols-12 gap-8 md:gap-12">
-                {/* Group label column */}
-                <div className="md:col-span-4">
-                  <div className="md:sticky md:top-8">
-                    <span
-                      className="text-6xl md:text-7xl leading-none block mb-4"
-                      style={{
-                        color: ['var(--ember-deep)', 'var(--forest-green)', 'var(--honey-gold)', 'var(--ember-deep)', '#fb923c'][gi],
-                        opacity: 0.6,
-                        fontFamily: 'var(--font-heading)',
-                      }}
-                    >
-                      {group.label}
-                    </span>
-                    <h2
-                      className="text-3xl md:text-4xl leading-[1.1] tracking-tight"
-                      style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-                    >
-                      {group.title}
-                    </h2>
-                  </div>
-                </div>
+      <div className="faq" style={burn(kindlingColors)}>
+        {groups.filter((g) => g !== pilot).map((g) => (
+          <Questions key={g.id} group={g} />
+        ))}
+      </div>
+      <div className="faq faq-pilot" style={burn(pilotColors)}>
+        <Questions group={pilot} />
+      </div>
 
-                {/* Questions column */}
-                <div className="md:col-span-8 space-y-4">
-                  {group.items.map((item, idx) => {
-                    const id = `${group.label}-${idx}`;
-                    return (
-                      <FaqAccordion
-                        key={id}
-                        item={item}
-                        isOpen={openId === id}
-                        onToggle={() => setOpenId(openId === id ? null : id)}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Still have questions — DARK CTA */}
-      <section
-        className="relative overflow-hidden py-24 md:py-32"
-        style={{ backgroundColor: 'var(--midnight)' }}
-      >
-        <div
-          className="absolute top-1/2 left-1/2 w-[800px] h-[800px] rounded-full opacity-25 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2
-              className="text-5xl md:text-7xl mb-8 leading-[1.05] tracking-tight"
-              style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-            >
-              Didn&apos;t see your question?
-            </h2>
-            <p
-              className="text-xl mb-12 max-w-2xl mx-auto"
-              style={{ color: 'var(--bone)', opacity: 0.7, lineHeight: '1.6' }}
-            >
-              Just reach out — we&apos;re happy to answer anything else you&apos;re wondering
-              about.
-            </p>
-            <a
-              href="/contact"
-              className="btn-fun group inline-flex items-center gap-2 px-10 py-5 text-lg"
-              style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
-            >
-              Get in Touch
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="transition-transform group-hover:translate-x-1"
-              >
-                <path
-                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
+      <StartSection title="Didn&apos;t see your question?" button="Get in touch">
+        Just reach out. We&apos;re happy to answer anything else you&apos;re wondering about.
+      </StartSection>
     </main>
   );
 }

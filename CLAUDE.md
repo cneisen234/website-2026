@@ -1,0 +1,15 @@
+# Kindling Digital's own site
+
+Decisions Chris has made for this site (2026-12-04). His global rules still apply.
+
+- **Logo:** the name with one flame standing between "Kindling" and "Digital" (flames dotting the i's were dropped), plus the red flame alone as the icon. The flame
+  is Pilot Light's, mirrored: the same but opposite. `components/Wordmark.tsx`, `components/Flame.tsx`.
+- **Identity:** the flame burns in each client's own primary brand colors, read from that client's site (`lib/work.ts`).
+- **Only live client sites are shown:** the ones on the portfolio. The demo sites are never shown here.
+- **The hero moves to the next business on a timer.**
+- **Many more clients are coming.** Nothing is designed or worded for a set number of them. Each project has its own page.
+- **One flame at a time.** A row of overlapping flames looked broken (Services, first try).
+- **Every project shows a phone with the main thing we built** (drink builder, plan picker), placed like the home page's.
+- **Every page is on the new design** (rebuilt one page at a time, with Chris reviewing each).
+
+If a style edit doesn't show up in the dev server, stop it, delete `.next/dev` and start it again.

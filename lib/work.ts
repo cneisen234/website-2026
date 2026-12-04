@@ -1,0 +1,95 @@
+// The client sites Kindling shows off. Add a client here and they're on the portfolio, with their own page.
+// Each one has the colors its flame burns in, taken from that site's own globals.css: `flame` is the brand's
+// primary color, `heart` its second, `field` a deep one light text sits on, and `ink` one that reads on cream.
+
+export type FlameColors = { field: string; flame: string; heart: string; ink: string };
+
+export type Project = {
+  id: string;
+  name: string;
+  about: string;
+  href: string;
+  image: string;
+  phone: string;
+  /** A phone picture of the main thing we built for them, and the portfolio's words about it. */
+  feature: string;
+  featureAlt: string;
+  story: string;
+  built: string[];
+  colors: FlameColors;
+};
+
+/** Kindling's own flame: the logo's red on midnight. */
+export const kindlingColors: FlameColors = { field: '#0F1419', flame: '#EA3702', heart: '#FB923C', ink: '#EA3702' };
+
+/** Pilot Light's, from its own flame (components/PilotFlame.tsx). */
+export const pilotColors: FlameColors = { field: '#0F1419', flame: '#FB923C', heart: '#F0B949', ink: '#FB923C' };
+
+/** Every live client site, in the order they're shown. The home page shows the first six. */
+export const projects: Project[] = [
+  {
+    id: 'soady-poppers',
+    name: 'Soady Poppers',
+    about: 'Customers build their own soda online, step by step, priced as they go.',
+    href: 'https://www.soadypoppers.com/',
+    image: '/work/soady-poppers.webp',
+    phone: '/work/soady-poppers-phone.webp',
+    feature: '/work/soady-poppers-feature.webp',
+    featureAlt: 'Building a soda step by step on the Soady Poppers website',
+    story: 'A family-run soda shop in Fairview, Michigan. They needed the whole counter online, so customers can build their own soda, step by step, priced as they go.',
+    built: ['Build-your-own drinks', 'Online ordering and card checkout', 'Pickup and delivery', 'Owner dashboard'],
+    colors: { field: '#256E7A', flame: '#F0799F', heart: '#F4CE3C', ink: '#D85B84' },
+  },
+  {
+    id: 'fitness-inspired',
+    name: 'Fitness Inspired',
+    about: 'Ashley sells her training plans online and runs the business from one dashboard.',
+    href: 'https://www.fitnessinspiredpersonaltraining.com/',
+    image: '/work/fitness-inspired.webp',
+    phone: '/work/fitness-inspired-phone.webp',
+    feature: '/work/fitness-inspired-feature.webp',
+    featureAlt: 'A training plan for sale on the Fitness Inspired website',
+    story: 'Ashley’s coaching business, in person, online or a mix of both. Clients pick a plan and pay right on the site, and she runs the rest herself.',
+    built: ['Training plans sold online', 'Checkout in her brand', 'Blog and customer reviews', 'Owner dashboard'],
+    colors: { field: '#2C6E9B', flame: '#4F9FD4', heart: '#F2765C', ink: '#2C6E9B' },
+  },
+  {
+    id: 'mio-social',
+    name: 'Mio Social',
+    about: 'A smoothie cafe’s menu, hours and story, designed around its swirl logo.',
+    href: 'https://www.miosocialmi.com/',
+    image: '/work/mio-social.webp',
+    phone: '/work/mio-social-phone.webp',
+    feature: '/work/mio-social-feature.webp',
+    featureAlt: 'The smoothie menu on the Mio Social website',
+    story: 'A smoothie cafe in Mio, Michigan. We designed the whole site from their swirl logo, with a drawn easel board that shows whether they’re open.',
+    built: ['Smoothie and refresher menu', 'Open sign that follows their hours', 'Directions to the shop'],
+    colors: { field: '#123636', flame: '#EA1E54', heart: '#068A96', ink: '#D91942' },
+  },
+  {
+    id: 'oscoda-chamber',
+    name: 'Oscoda County Chamber',
+    about: 'Events, a member directory and a county guide, designed around the Chamber’s seal.',
+    href: 'https://oscodacountychamber.com/',
+    image: '/work/oscoda-chamber.webp',
+    phone: '/work/oscoda-chamber-phone.webp',
+    feature: '/work/oscoda-chamber-feature.webp',
+    featureAlt: 'The county guide on the Chamber’s website',
+    story: 'The Chamber promotes Oscoda County’s businesses and events. We designed the site around their seal and styled the events after their own flyers.',
+    built: ['Events calendar', 'Member directory', 'County guide'],
+    colors: { field: '#122840', flame: '#1D3A5C', heart: '#7AB33C', ink: '#5C8F2C' },
+  },
+  {
+    id: 'megans-sourdough',
+    name: 'Megan’s Sourdough',
+    about: 'Fresh bakes ordered online for next-day pickup or local delivery.',
+    href: 'https://www.megans-sourdough.com/',
+    image: '/work/megans-sourdough.webp',
+    phone: '/work/megans-sourdough-phone.webp',
+    feature: '/work/megans-sourdough-feature.webp',
+    featureAlt: 'Ordering bread on the Megan’s Sourdough website',
+    story: 'Megan started with Particular Notions, a handmade charm shop, then it became a sourdough bakery. We grew the site right along with it.',
+    built: ['Online bakery ordering', 'Card checkout', 'Next-day pickup and delivery', 'Logo and branding'],
+    colors: { field: '#5F7A67', flame: '#9CB5A3', heart: '#CBA96A', ink: '#5F7A67' },
+  },
+];

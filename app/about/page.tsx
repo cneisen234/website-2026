@@ -1,293 +1,98 @@
-import Image from "next/image";
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { burn, RisingFlame } from '@/components/Flame';
+import StartSection from '@/components/StartSection';
+import { kindlingColors, projects } from '@/lib/work';
 
 export const metadata: Metadata = {
   title: 'About | Kindling Digital',
   description:
-    "Meet Chris, the software engineer behind Kindling Digital in Fairview, Michigan, building custom websites and software from scratch.",
+    'Meet Chris, the software engineer behind Kindling Digital in Fairview, Michigan, building custom websites and software from scratch.',
 };
 
 const steps = [
   {
-    num: '01',
     title: 'We talk it through',
     body: "We start with a straightforward conversation about your business, what's getting in the way, and what you're trying to do.",
   },
   {
-    num: '02',
     title: 'We build a first draft',
     body: "For a website, you'll have a first version within a few days. For a bigger custom build, we scope it and map out the approach first. Either way, you get something real to react to early.",
   },
   {
-    num: '03',
     title: 'We make it yours',
-    body: 'We go back and forth as often as you need, until it works — and looks — exactly the way you want.',
+    body: 'We go back and forth as often as you need, until it works and looks exactly the way you want.',
   },
 ];
 
+const mio = projects.find((p) => p.id === 'mio-social')!;
+
 export default function About() {
   return (
-    <main className="min-h-screen overflow-hidden" style={{ backgroundColor: 'var(--warm-cream)' }}>
-      {/* Hero Section */}
-      <section className="relative">
-        <div
-          className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)',
-            transform: 'translate(20%, -30%)',
-          }}
-        />
-        <div className="dot-texture absolute inset-0 opacity-[0.04] pointer-events-none" />
-
-        <svg className="absolute top-28 right-[14%] hidden lg:block pointer-events-none" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z" fill="var(--forest-green)" />
-        </svg>
-
-        <div className="container mx-auto px-4 py-20 md:py-28 relative">
-          <div className="grid md:grid-cols-12 gap-12 items-center">
-
-            <h1
-              className="md:col-span-7  mb-8 fade-in-up stagger-1"
-              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-            >
-              <span className="md:block text-4xl md:text-6xl leading-[1.05]">The person behind</span>
-              <span
-                className="block italic text-6xl md:text-8xl leading-[0.95] mt-1"
-                style={{ color: 'var(--ember-deep)' }}
-              >
-                <span className="relative inline-block">
-                Kindling
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    height="14"
-                    viewBox="0 0 200 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      className="draw-stroke"
-                      pathLength={1}
-                      d="M2 8 Q 50 2, 100 6 T 198 4"
-                      stroke="var(--ember-deep)"
-                      strokeWidth="3"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </h1>
-            <div className="md:col-span-5 w-full fade-in-up stagger-3">
-            <div className="flex flex-col gap-5 md:mb-5 fade-in-up stagger-3">
-            <a
-                  href="/contact"
-                  className="btn-fun group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg"
-                  style={{ backgroundColor: 'var(--ember-deep)', color: 'var(--bone)' }}
-                >
-                  Get in Touch
-                  <svg
-                    width="20" height="20" viewBox="0 0 20 20" fill="none"
-                    className="transition-transform group-hover:translate-x-1"
-                  >
-                    <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-                </div>
+    <main className="page">
+      <section className="about-hero" style={burn(kindlingColors)}>
+        <div className="wrap about-hero-top">
+          <h1 className="display">Hi, I&apos;m Chris.</h1>
+          <p className="lede">
+            I&apos;ve spent over seven years as a software engineer, building websites, apps, and all kinds of custom tools. I
+            design and build every site from scratch, along with the software behind it.
+          </p>
+        </div>
+        <div className="about-field">
+          <div className="wrap about-field-grid">
+            <div className="about-photo">
+              <RisingFlame />
+              <Image src="/chris-cutout.webp" alt="Chris, who designs and builds at Kindling Digital" width={1200} height={1037} sizes="(min-width: 1024px) 540px, 340px" quality={90} loading="eager" />
+            </div>
+            <div className="about-more">
+              <p className="lede">
+                I&apos;m based in Fairview, Michigan, and I work with businesses wherever they are. Whatever the digital or tech
+                problem, reach out. I&apos;m here to help.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Chris — DARK with photo */}
-      <section
-        className="py-20 md:py-32 relative overflow-hidden"
-        style={{ backgroundColor: 'var(--midnight)' }}
-      >
-        <div
-          className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full opacity-25 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-30%, -30%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="grid md:grid-cols-12 gap-12 items-center">
-            {/* Photo — a tilted, taped polaroid */}
-            <div className="md:col-span-5">
-              <div className="relative mx-auto max-w-72 sm:max-w-sm" style={{ transform: 'rotate(-2.5deg)' }}>
-                <div
-                  className="absolute left-1/2 -top-4 z-10 h-8 w-28 -translate-x-1/2 rotate-[-4deg]"
-                  style={{ backgroundColor: 'rgba(240, 185, 73, 0.5)', boxShadow: '0 2px 6px rgba(0, 0, 0, 0.12)' }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="rounded-2xl bg-white p-3 pb-6 transition-transform duration-300 hover:rotate-0"
-                  style={{ border: '2px solid var(--charcoal)', boxShadow: '10px 12px 0 rgba(251, 146, 60, 0.85)' }}
-                >
-                  <div className="relative aspect-[4/5] rounded-lg overflow-hidden">
-                    <Image
-                      src="/chris.webp"
-                      alt="Chris, developer and founder of Kindling Digital"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 40vw"
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bio */}
-            <div className="md:col-span-7">
-              <span className="badge badge-on-dark badge-tilt mb-4">
-                <span className="badge-dot" />
-                Development &amp; Design
-              </span>
-              <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05]" style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}>
-                Hi, I&apos;m Chris.
-              </h2>
-              <div className="space-y-6 text-lg" style={{ color: 'var(--bone)', opacity: 0.8, lineHeight: '1.75' }}>
-                <p>
-                  I&apos;ve spent over seven years as a software engineer, building
-                  websites, apps, and all kinds of custom tools. I design and build
-                  every site from scratch, along with the software behind it. That
-                  includes Pilot Light, which runs a whole business from one place.
-                  I&apos;m based in Fairview, Michigan, and I work with businesses
-                  wherever they are. Whatever the digital or tech problem, reach out. I&apos;m
-                  here to help.
-                </p>
-              </div>
-            </div>
+      <section className="wrap about-built">
+        <div>
+          <h2 className="title">Built around your business</h2>
+          <p className="lede">
+            Every business I work with is treated like a partner. We help define your brand and configure everything around
+            it. If you have a brand already, we use it and build around your identity. We then build the tools that keep your
+            business running.
+          </p>
+          <Link href="/portfolio" className="link-arrow">See our work</Link>
+        </div>
+        <div className="work-site">
+          <div className="mat work-desktop">
+            <Image src={mio.image} alt="The Mio Social website" fill sizes="(min-width: 900px) 660px, 92vw" quality={90} className="object-cover object-top" />
           </div>
-
-          <div className="max-w-3xl mt-20 md:mt-28">
-            <h2 className="text-4xl md:text-6xl mb-6 leading-[1.05]" style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}>
-              Built around your business.
-            </h2>
-            <p className="text-lg" style={{ color: 'var(--bone)', opacity: 0.8, lineHeight: '1.75' }}>
-              Every business I work with is treated like a partner. We help define your brand and configure everything around it. If you have a brand already we use it and build around your identity. We then build the tools that keep your business running. All under one roof.
-            </p>
+          <div className="mat work-phone">
+            <Image src={mio.feature} alt={mio.featureAlt} fill sizes="(min-width: 900px) 290px, 24vw" quality={90} className="object-cover object-top" />
           </div>
         </div>
       </section>
 
-      {/* What working with us is like — CREAM timeline */}
-      <section className="py-20 md:py-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
-        <div
-          className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-15 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)',
-            transform: 'translate(30%, -20%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-3xl mb-16">
-            <span className="badge badge-tilt mb-4">
-              <span className="badge-dot" />
-              Working Together
-            </span>
-            <h2
-              className="text-4xl md:text-6xl leading-[1.05]"
-              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-            >
-              What working with us is like.
-            </h2>
-          </div>
-
-          <div className="max-w-5xl">
-            {steps.map((step, idx, arr) => (
-              <div key={step.num} className="relative">
-                <div className="grid md:grid-cols-12 gap-8 py-8">
-                  <div className="md:col-span-3 flex md:justify-end items-start">
-                    <span
-                      className="text-7xl md:text-8xl leading-none"
-                      style={{
-                        color: ['var(--ember-deep)', 'var(--honey-gold)', 'var(--forest-green)', 'var(--ember-deep)'][idx],
-                        opacity: 0.8,
-                        fontFamily: 'var(--font-heading)',
-                      }}
-                    >
-                      {step.num}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-9 md:pl-4">
-                    <h3
-                      className="text-2xl md:text-3xl mb-4"
-                      style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-                    >
-                      {step.title}
-                    </h3>
-                    <p
-                      className="text-lg max-w-2xl"
-                      style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}
-                    >
-                      {step.body}
-                    </p>
-                  </div>
-                </div>
-
-                {idx < arr.length - 1 && (
-                  <div className="w-full" style={{ borderTop: '2px dashed rgba(194, 65, 12, 0.25)' }} />
-                )}
+      <section className="wrap about-steps">
+        <h2 className="title">What working with us is like</h2>
+        <ol>
+          {steps.map((s, i) => (
+            <li key={s.title}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* CTA — DARK */}
-      <section className="py-20 md:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--midnight)' }}>
-        <div
-          className="absolute top-1/2 left-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2
-              className="text-5xl md:text-7xl mb-8 leading-[1.05]"
-              style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-            >
-              Come say hi.
-            </h2>
-            <p
-              className="text-xl mb-12 max-w-2xl mx-auto"
-              style={{ color: 'var(--bone)', opacity: 0.75, lineHeight: '1.6' }}
-            >
-              If any of this sounds like your kind of thing, reach out. We&apos;re here to help.
-            </p>
-            <a
-              href="/contact"
-              className="btn-fun btn-fun-dark group inline-flex items-center gap-2 px-10 py-5 text-lg"
-              style={{ backgroundColor: 'var(--ember-orange)', color: 'var(--midnight)' }}
-            >
-              Get in Touch
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="transition-transform group-hover:translate-x-1"
-              >
-                <path
-                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
+      <StartSection title="Come say hi." button="Get in touch">
+        If any of this sounds like your kind of thing, reach out. We&apos;re here to help.
+      </StartSection>
     </main>
   );
 }

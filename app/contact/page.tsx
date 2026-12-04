@@ -1,6 +1,8 @@
-import type { CSSProperties } from 'react';
-import ContactForm from '@/components/ContactForm';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import ContactForm from '@/components/ContactForm';
+import { burn, RisingFlame } from '@/components/Flame';
+import { kindlingColors } from '@/lib/work';
 
 export const metadata: Metadata = {
   title: 'Contact | Kindling Digital',
@@ -9,111 +11,33 @@ export const metadata: Metadata = {
 };
 
 // No prices appear anywhere on the site: every project gets its own estimate (Chris, 2026-12-04).
-const steps = [
-  { title: 'Chris gets back to you', body: 'Within 24 hours, to set up a time to talk.' },
-  { title: 'We get to know your business', body: "You tell us how it runs, what's getting in the way and what you'd like to change." },
-  { title: 'You get your own estimate', body: "It covers what's included, what it costs and how payment works, before any work starts." },
-];
+const steps = ['Chris replies within 24 hours', 'We talk about your business', 'You get your estimate'];
 
 export default function Contact() {
   return (
-    <main className="min-h-screen overflow-hidden" style={{ backgroundColor: 'var(--warm-cream)' }}>
-      {/* Hero Section */}
-      <section className="relative">
-        {/* Ambient background glow */}
-        <div
-          className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, var(--ember-deep) 0%, transparent 70%)',
-            transform: 'translate(20%, -30%)',
-          }}
-        />
-
-        {/* Warm dotted texture */}
-        <div className="dot-texture absolute inset-0 opacity-[0.04] pointer-events-none" />
-
-        {/* Floating spark doodle */}
-        <svg className="absolute top-24 right-[12%] hidden lg:block pointer-events-none" width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z" fill="var(--ember-orange)" />
-        </svg>
-
-        <div className="container mx-auto px-4 py-20 md:py-28 relative">
-          <div className="max-w-4xl">
-        
-
-          <h1
-              className="mb-8 fade-in-up stagger-1"
-              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-            >
-              <span className="block text-4xl md:text-6xl leading-[1.05]">Let&apos;s give your business</span>
-              <span
-                className="block italic text-6xl md:text-8xl leading-[0.95] mt-1"
-                style={{ color: 'var(--ember-deep)' }}
-              >
-                <span className="relative inline-block">
-                 a spark
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    height="14"
-                    viewBox="0 0 300 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      className="draw-stroke"
-                      pathLength={1}
-                      d="M2 8 Q 75 2, 150 6 T 298 4"
-                      stroke="var(--ember-deep)"
-                      strokeWidth="3"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </h1>
+    <main className="page">
+      {/* The flame is unlit until the form is filled in */}
+      <section className="reach" style={burn(kindlingColors)}>
+        <div className="wrap reach-grid">
+          <div>
+            <h1 className="title">Let’s talk</h1>
+            <p className="lede">Every project gets its own estimate.</p>
+          </div>
+          <div className="reach-card">
+            <ContactForm />
           </div>
         </div>
-      </section>
-
-      {/* Contact Form — PAPER */}
-      <section className="pb-20 md:pb-32 relative" style={{ backgroundColor: 'var(--warm-cream)' }}>
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-3xl mx-auto">
-            <div
-              className="card-fun tilt-none p-8 md:p-12"
-              style={{ backgroundColor: 'white', ['--shadow-color' as string]: 'var(--ember-deep)' } as CSSProperties}
-            >
-              <h2
-                className="text-3xl md:text-4xl mb-2 leading-[1.1]"
-                style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-              >
-                Send us a message.
-              </h2>
-              <p className="mb-8 text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}>
-                Every project gets its own estimate, so tell us a bit about your business and
-                what you need.
-              </p>
-              <ContactForm />
+        <div className="reach-field">
+          <div className="wrap">
+            <div className="reach-flame">
+              <RisingFlame className="rising-flame-unlit" />
             </div>
-          </div>
-
-          <div className="max-w-5xl mx-auto mt-20 md:mt-28">
-            <h2 className="text-4xl md:text-6xl mb-12 leading-[1.05]" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-              What happens next
-            </h2>
-            <ol className="grid md:grid-cols-3 gap-10 md:gap-12">
-              {steps.map((step, i) => (
-                <li key={step.title}>
-                  <span className="block text-6xl md:text-7xl leading-none mb-5" style={{ color: 'var(--ember-deep)', fontFamily: 'var(--font-heading)' }}>
-                    {i + 1}
-                  </span>
-                  <h3 className="text-2xl mb-3" style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}>
-                    {step.title}
-                  </h3>
-                  <p className="text-lg" style={{ color: 'var(--ash-gray)', lineHeight: '1.7' }}>
-                    {step.body}
-                  </p>
+            <h2 className="title">What happens next</h2>
+            <ol>
+              {steps.map((s, i) => (
+                <li key={s}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <h3>{s}</h3>
                 </li>
               ))}
             </ol>
@@ -121,315 +45,26 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Contact Methods — DARK */}
-      <section
-        className="py-20 md:py-32 relative overflow-hidden"
-        style={{ backgroundColor: 'var(--midnight)' }}
-      >
-        <div
-          className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full opacity-25 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-30%, -30%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full opacity-15 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(30%, 30%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-5xl mx-auto">
-            <h2
-              className="text-4xl md:text-6xl mb-16 leading-[1.05]"
-              style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-            >
-              Or reach us directly.
-            </h2>
-
-            {/* Email — large prominent block */}
-            <a
-              href="mailto:chris@kindlingdigital.org"
-              className="card-fun card-fun-dark tilt-l group block mb-8 p-8 md:p-10"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
-            >
-              <div className="grid md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-1">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3"
-                    style={{ backgroundColor: 'rgba(251, 146, 60, 0.15)' }}
-                  >
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8a2 2 0 012-2h14a2 2 0 012 2"
-                        stroke="var(--ember-orange)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-                <div className="md:col-span-7">
-                  <div
-                    className="text-xs font-medium tracking-[0.2em] uppercase mb-2"
-                    style={{ color: 'var(--ember-orange)', fontFamily: 'var(--font-body)' }}
-                  >
-                    Email
-                  </div>
-                  <div
-                    className="text-2xl md:text-4xl tracking-tight break-all md:break-normal"
-                    style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-                  >
-                    chris@kindlingdigital.org
-                  </div>
-                </div>
-                <div className="md:col-span-4 md:text-right">
-                  <span
-                    className="inline-flex items-center gap-2 text-sm"
-                    style={{ color: 'var(--bone)', opacity: 0.6 }}
-                  >
-                    Best for detailed questions
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      className="transition-transform group-hover:translate-x-1"
-                    >
-                      <path
-                        d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            {/* Phone — large prominent block */}
-            <a
-              href="tel:+17014294837"
-              className="card-fun card-fun-dark tilt-r group block mb-12 p-8 md:p-10"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', ['--shadow-color' as string]: 'var(--honey-gold)' } as CSSProperties}
-            >
-              <div className="grid md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-1">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-3"
-                    style={{ backgroundColor: 'rgba(251, 146, 60, 0.15)' }}
-                  >
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
-                        stroke="var(--ember-orange)"
-                        strokeWidth="2"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-                <div className="md:col-span-7">
-                  <div
-                    className="text-xs font-medium tracking-[0.2em] uppercase mb-2"
-                    style={{ color: 'var(--ember-orange)', fontFamily: 'var(--font-body)' }}
-                  >
-                    Call or Text
-                  </div>
-                  <div
-                    className="text-3xl md:text-5xl tracking-tight"
-                    style={{ color: 'var(--bone)', fontFamily: 'var(--font-heading)' }}
-                  >
-                    (701) 429-4837
-                  </div>
-                </div>
-                <div className="md:col-span-4 md:text-right">
-                  <span
-                    className="inline-flex items-center gap-2 text-sm"
-                    style={{ color: 'var(--bone)', opacity: 0.6 }}
-                  >
-                    Quick questions? Just text
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      className="transition-transform group-hover:translate-x-1"
-                    >
-                      <path
-                        d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            {/* Meeting style strip */}
-            <div
-              className="card-fun card-fun-dark tilt-none p-6 md:p-8"
-              style={{ backgroundColor: 'rgba(251, 146, 60, 0.05)' }}
-            >
-              <div className="grid md:grid-cols-3 gap-6">
-                {[
-                  {
-                    label: 'In Person',
-                    detail: 'A coffee shop or your place',
-                    icon: (
-                      <path
-                        d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
-                        stroke="var(--ember-orange)"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        fill="none"
-                      />
-                    ),
-                  },
-                  {
-                    label: 'Video Call',
-                    detail: 'For when distance is a factor',
-                    icon: (
-                      <>
-                        <polygon
-                          points="23 7 16 12 23 17 23 7"
-                          stroke="var(--ember-orange)"
-                          strokeWidth="2"
-                          fill="none"
-                          strokeLinejoin="round"
-                        />
-                        <rect
-                          x="1"
-                          y="5"
-                          width="15"
-                          height="14"
-                          rx="2"
-                          stroke="var(--ember-orange)"
-                          strokeWidth="2"
-                          fill="none"
-                        />
-                      </>
-                    ),
-                  },
-                  {
-                    label: 'On Site',
-                    detail: 'I come to you for tech help',
-                    icon: (
-                      <>
-                        <path
-                          d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
-                          stroke="var(--ember-orange)"
-                          strokeWidth="2"
-                          fill="none"
-                          strokeLinejoin="round"
-                        />
-                        <circle
-                          cx="12"
-                          cy="10"
-                          r="3"
-                          stroke="var(--ember-orange)"
-                          strokeWidth="2"
-                          fill="none"
-                        />
-                      </>
-                    ),
-                  },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-start gap-3">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="shrink-0 mt-0.5">
-                      {item.icon}
-                    </svg>
-                    <div>
-                      <div
-                        className="font-medium mb-1"
-                        style={{ color: 'var(--bone)' }}
-                      >
-                        {item.label}
-                      </div>
-                      <div
-                        className="text-sm"
-                        style={{ color: 'var(--bone)', opacity: 0.6 }}
-                      >
-                        {item.detail}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      <section className="wrap direct">
+        <h2 className="title">Or reach us directly</h2>
+        <dl>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:chris@kindlingdigital.org">chris@kindlingdigital.org</a></dd>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ Teaser — CREAM closing strip */}
-      <section
-        className="py-20 md:py-24 relative overflow-hidden"
-        style={{ backgroundColor: 'var(--warm-cream)' }}
-      >
-        <div
-          className="absolute top-1/2 left-1/2 w-[700px] h-[700px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle, var(--ember-orange) 0%, transparent 70%)',
-            transform: 'translate(-50%, -50%)',
-          }}
-        />
-
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <span className="badge badge-tilt mb-4">
-              <span className="badge-dot" />
-              Still Curious
-            </span>
-            <h2
-              className="text-3xl md:text-5xl mb-6 leading-[1.1]"
-              style={{ color: 'var(--charcoal)', fontFamily: 'var(--font-heading)' }}
-            >
-              Have questions first?
-            </h2>
-            <p
-              className="text-lg md:text-xl mb-10 max-w-2xl mx-auto"
-              style={{ color: 'var(--ash-gray)', lineHeight: '1.6' }}
-            >
-              Common questions about estimates, timelines, and how everything
-              works — all answered on the FAQ page.
-            </p>
-            <a
-              href="/faq"
-              className="btn-fun group inline-flex items-center gap-2 px-8 py-4 text-lg"
-              style={{ backgroundColor: 'var(--paper)', color: 'var(--charcoal)' }}
-            >
-              View FAQ
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                className="transition-transform group-hover:translate-x-1"
-              >
-                <path
-                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
+          <div>
+            <dt>Call or text</dt>
+            <dd><a href="tel:+17014294837">(701) 429-4837</a></dd>
           </div>
-        </div>
+          <div>
+            <dt>Meet</dt>
+            <dd>In person or by video call</dd>
+          </div>
+          <div>
+            <dt>Questions?</dt>
+            <dd><Link href="/faq">See the FAQ</Link></dd>
+          </div>
+        </dl>
       </section>
     </main>
   );

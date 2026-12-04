@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LegalPage, { type LegalSection } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: 'Client Data Agreement — Kindling Digital',
+  title: 'Client Data Agreement | Kindling Digital',
   description: 'How Kindling Digital handles the personal information it processes for its clients through Pilot Light.',
 };
 
