@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { navItems, isGroup } from '@/lib/nav';
-import { Flame } from './Flame';
+import { Flame, RisingFlame, burn } from './Flame';
+import { kindlingColors } from '@/lib/work';
 import Wordmark from './Wordmark';
 
 /** The phone menu's category steps, in milliseconds: the others fade, it slides, then its links appear. */
@@ -183,199 +184,135 @@ export default function Navigation() {
               Let&apos;s talk
             </Link>
 
-            {/* Hamburger — mobile only */}
+            {/* Menu button — phones only. Its lines turn into an X. */}
             <button
-              className="md:hidden relative w-11 h-11 -mr-2 flex items-center justify-center rounded-full transition-colors"
-              style={{
-                backgroundColor: isOpen
-                  ? 'var(--charcoal)'
-                  : 'transparent',
-              }}
+              className="phone-menu-button md:hidden"
+              data-open={isOpen || undefined}
               onClick={() => {
                 setIsOpen(!isOpen);
                 resetMobileGroup();
               }}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
             >
-              <div className="relative w-5 h-4 flex flex-col justify-between">
-                <span
-                  className="block h-0.5 w-full transition-all origin-center"
-                  style={{
-                    backgroundColor: isOpen ? 'var(--bone)' : 'var(--charcoal)',
-                    transform: isOpen
-                      ? 'rotate(45deg) translate(4px, 5px)'
-                      : 'none',
-                  }}
-                />
-                <span
-                  className="block h-0.5 w-full transition-all"
-                  style={{
-                    backgroundColor: isOpen ? 'var(--bone)' : 'var(--charcoal)',
-                    opacity: isOpen ? 0 : 1,
-                  }}
-                />
-                <span
-                  className="block h-0.5 w-full transition-all origin-center"
-                  style={{
-                    backgroundColor: isOpen ? 'var(--bone)' : 'var(--charcoal)',
-                    transform: isOpen
-                      ? 'rotate(-45deg) translate(4px, -5px)'
-                      : 'none',
-                  }}
-                />
-              </div>
+              <span />
+              <span />
+              <span />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile menu — full-screen overlay */}
-      <div
-        className={`md:hidden fixed inset-0 z-40 transition-all duration-300 ${
-          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        style={{ backgroundColor: 'var(--midnight)' }}
-      >
-        <div className="relative h-full flex flex-col pt-24 pb-12 px-6">
-          {/* Mobile nav links */}
-          <nav className="flex-1 flex flex-col justify-center">
-            {/*
-              A category (navigation convention, docs/site-conventions.md §4): opening it fades the other items, slides
-              it to the top, then shows its links under it; closing runs the same steps backward. Nothing below moves.
-            */}
-            <ul className="relative space-y-2">
-              {navItems.map((item, idx) => {
-                const chosen = isGroup(item) && mobileGroup === item.label;
-                const shown = chosen && step >= 3;
-                // The others fade away with a slight drift down, so it reads as a fade, not a cut.
-                const faded = mobileGroup !== null && !chosen && step >= 1;
-                const fade = {
-                  opacity: faded ? 0 : 1,
-                  transform: faded ? 'translateY(10px)' : 'none',
-                  pointerEvents: faded ? ('none' as const) : undefined,
-                  transition: `opacity ${FADE_MS}ms ease, transform ${FADE_MS}ms ease`,
-                };
-                if (isGroup(item)) {
-                  const isActive = item.children.some((c) => pathname.startsWith(c.href));
-                  return (
-                    <li
-                      key={item.label}
-                      ref={(el) => {
-                        itemRefs.current[item.label] = el;
-                      }}
-                      className="relative"
-                      style={{
-                        ...fade,
-                        transform: chosen && step >= 2 ? `translateY(-${shift}px)` : fade.transform,
-                        transition: chosen ? `transform ${SLIDE_MS}ms cubic-bezier(.2,.8,.2,1)` : fade.transition,
-                      }}
-                    >
-                      {/* The menu's entrance animation sits on a wrapper: an animation would override this item's own fade and slide. */}
-                      <div className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
+      {/* Phone menu: the page's cream, the links ruled like a list, and the flame rising from the dark field below */}
+      <div className="phone-menu md:hidden" data-open={isOpen || undefined} inert={!isOpen}>
+        <nav className="wrap phone-menu-links" aria-label="Menu">
+          {/*
+            A category (navigation convention, docs/site-conventions.md §4): opening it fades the other items, slides
+            it to the top, then shows its links under it; closing runs the same steps backward. Nothing below moves.
+          */}
+          <ul className="relative">
+            {navItems.map((item, idx) => {
+              const chosen = isGroup(item) && mobileGroup === item.label;
+              const shown = chosen && step >= 3;
+              // The others fade away with a slight drift down, so it reads as a fade, not a cut.
+              const faded = mobileGroup !== null && !chosen && step >= 1;
+              const fade = {
+                opacity: faded ? 0 : 1,
+                transform: faded ? 'translateY(10px)' : 'none',
+                pointerEvents: faded ? ('none' as const) : undefined,
+                transition: `opacity ${FADE_MS}ms ease, transform ${FADE_MS}ms ease`,
+              };
+              if (isGroup(item)) {
+                const isActive = item.children.some((c) => pathname.startsWith(c.href));
+                return (
+                  <li
+                    key={item.label}
+                    ref={(el) => {
+                      itemRefs.current[item.label] = el;
+                    }}
+                    className="relative"
+                    style={{
+                      ...fade,
+                      transform: chosen && step >= 2 ? `translateY(-${shift}px)` : fade.transform,
+                      transition: chosen ? `transform ${SLIDE_MS}ms cubic-bezier(.2,.8,.2,1)` : fade.transition,
+                    }}
+                  >
+                    {/* The menu's entrance animation sits on a wrapper: an animation would override this item's own fade and slide. */}
+                    <div className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
                       <button
                         type="button"
                         aria-expanded={chosen}
                         onClick={() => openMobileGroup(chosen ? null : item.label)}
-                        className="flex items-center gap-3 py-3 cursor-pointer"
+                        className="phone-menu-item"
+                        data-current={isActive || undefined}
                       >
-                        <span
-                          className="text-4xl tracking-tight transition-colors"
-                          style={{ color: isActive || chosen ? 'var(--ember-orange)' : 'var(--bone)', fontFamily: 'var(--font-heading)', fontWeight: 600 }}
-                        >
-                          {item.label}
-                        </span>
-                        <svg width="22" height="22" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="transition-transform duration-300" style={{ color: 'var(--bone)', transform: chosen ? 'rotate(180deg)' : 'none' }}>
+                        {item.label}
+                        <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" style={{ transform: chosen ? 'rotate(180deg)' : 'none' }}>
                           <path d="M3 4.5l3 3 3-3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </button>
-                      </div>
-                      <ul
-                        aria-hidden={!shown}
-                        className="absolute left-0 top-full w-full pl-5 space-y-1"
-                        style={{
-                          borderLeft: '2px solid rgba(245, 241, 235, 0.25)',
-                          opacity: shown ? 1 : 0,
-                          transform: shown ? 'translateY(0)' : 'translateY(-8px)',
-                          visibility: shown ? 'visible' : 'hidden',
-                          pointerEvents: shown ? 'auto' : 'none',
-                          transition: `opacity ${LINKS_MS}ms ease, transform ${LINKS_MS}ms ease, visibility 0ms linear ${shown ? 0 : LINKS_MS}ms`,
-                        }}
-                      >
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <Link
-                              href={child.href}
-                              tabIndex={shown ? 0 : -1}
-                              onClick={() => {
-                                setIsOpen(false);
-                                resetMobileGroup();
-                              }}
-                              className="block py-2 text-2xl tracking-tight"
-                              style={{ color: pathname === child.href ? 'var(--ember-orange)' : 'var(--bone)', fontFamily: 'var(--font-heading)', opacity: pathname === child.href ? 1 : 0.85 }}
-                            >
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  );
-                }
-                const isActive = pathname === item.href;
-                return (
-                  <li key={item.href} style={fade}>
-                    <div className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
+                    </div>
+                    <ul
+                      aria-hidden={!shown}
+                      className="phone-menu-sub"
+                      style={{
+                        opacity: shown ? 1 : 0,
+                        transform: shown ? 'translateY(0)' : 'translateY(-8px)',
+                        visibility: shown ? 'visible' : 'hidden',
+                        pointerEvents: shown ? 'auto' : 'none',
+                        transition: `opacity ${LINKS_MS}ms ease, transform ${LINKS_MS}ms ease, visibility 0ms linear ${shown ? 0 : LINKS_MS}ms`,
+                      }}
+                    >
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            tabIndex={shown ? 0 : -1}
+                            aria-current={pathname === child.href ? 'page' : undefined}
+                            onClick={() => {
+                              setIsOpen(false);
+                              resetMobileGroup();
+                            }}
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              }
+              const isActive = pathname === item.href;
+              return (
+                <li key={item.href} style={fade}>
+                  <div className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
                     <Link
                       href={item.href}
                       tabIndex={faded ? -1 : 0}
                       onClick={() => setIsOpen(false)}
-                      className="group flex items-center gap-3 py-3"
+                      className="phone-menu-item"
+                      aria-current={isActive ? 'page' : undefined}
                     >
-                      <span
-                        className="text-4xl tracking-tight transition-colors"
-                        style={{
-                          color: isActive ? 'var(--ember-orange)' : 'var(--bone)',
-                          fontFamily: 'var(--font-heading)',
-                          fontWeight: 600,
-                        }}
-                      >
-                        {item.label}
-                      </span>
+                      {item.label}
                     </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-          {/* CTA at bottom of mobile menu */}
-          <div className="pt-8" style={{ borderTop: '1px solid rgba(245, 241, 235, 0.18)' }}>
-            <Link
-              href="/contact"
-              onClick={() => setIsOpen(false)}
-              className="btn btn-ember w-full"
-            >
+        {/* The main button, on the dark field; the flame above it lights when it's pressed */}
+        <div className="phone-menu-end" style={burn(kindlingColors)}>
+          <RisingFlame className="rising-flame-unlit" />
+          <div className="wrap">
+            <Link href="/contact" onClick={() => setIsOpen(false)} className="btn btn-ember w-full">
               Let&apos;s talk
             </Link>
-
-            {/* Contact info inside mobile menu */}
-            <div className="mt-6 space-y-2 text-center">
-              <a
-                href="mailto:chris@kindlingdigital.org"
-                className="block text-sm"
-                style={{ color: 'var(--bone)', opacity: 0.7 }}
-              >
-                chris@kindlingdigital.org
-              </a>
-              <a
-                href="tel:+17014294837"
-                className="block text-sm"
-                style={{ color: 'var(--bone)', opacity: 0.7 }}
-              >
-                (701) 429-4837
-              </a>
-            </div>
+            <p className="site-footer-contact">
+              <a href="mailto:chris@kindlingdigital.org">chris@kindlingdigital.org</a>
+              <a href="tel:+17014294837">(701) 429-4837</a>
+            </p>
           </div>
         </div>
       </div>
