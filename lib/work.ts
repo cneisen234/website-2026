@@ -92,4 +92,18 @@ export const projects: Project[] = [
     built: ['Online bakery ordering', 'Card checkout', 'Next-day pickup and delivery', 'Logo and branding'],
     colors: { field: '#5F7A67', flame: '#9CB5A3', heart: '#CBA96A', ink: '#5F7A67' },
   },
+  {
+    id: 'semper-fi',
+    name: 'Semper Fi Chimney Service',
+    about: 'A chimney sweep’s brand made from scratch, from the patch logo to a gallery of his work.',
+    href: 'https://www.semperfichimney.com/',
+    image: '/work/semper-fi.webp',
+    phone: '/work/semper-fi-phone.webp',
+    feature: '/work/semper-fi-feature.webp',
+    featureAlt: 'The gallery of chimney photos on the Semper Fi website',
+    story: 'Patrick sweeps chimneys and does inspections in Hillman, Michigan. He had no branding, so we made it from scratch, with a chimney brush seen end-on as a star.',
+    built: ['Logo and branding', 'Gallery of his work', 'Reviews page'],
+    // Dress blue leads and the scarlet stripe is its pop; midnight is the deep field.
+    colors: { field: '#1A1D26', flame: '#1E2A44', heart: '#B3202C', ink: '#B3202C' },
+  },
 ];

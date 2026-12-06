@@ -27,6 +27,7 @@ const soady = client('soady-poppers');
 const fitness = client('fitness-inspired');
 const mio = client('mio-social');
 const megans = client('megans-sourdough');
+const semperFi = client('semper-fi');
 
 const List = ({ items }: { items: string[] }) => (
   <ul className="serve-list">
@@ -91,7 +92,8 @@ export default function Services() {
             <Link href="/portfolio" className="link-arrow">See our work</Link>
           </div>
           <div className="serve-phones">
-            {projects.slice(0, 4).map((p) => (
+            {/* Semper Fi had no branding of its own, so its site shows the branding we make */}
+            {[soady, fitness, mio, semperFi].map((p) => (
               <div key={p.id} className="mat">
                 <Image src={p.phone} alt={`The ${p.name} website on a phone`} fill sizes="(min-width: 1024px) 300px, 45vw" quality={90} className="object-cover object-top" />
               </div>
