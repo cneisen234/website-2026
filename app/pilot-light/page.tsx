@@ -185,6 +185,24 @@ export default function PilotLightPage() {
         </div>
       </section>
 
+      {/* A tease for Pilot Light's SaaS layer (lawn-care-app's plan.md): apps other businesses sign up for, each
+          member with a Lena that knows only their business. The first app isn't named until it launches. */}
+      <section className="wrap pl-soon">
+        <div className="pl-soon-card">
+          <div>
+            <p className="pl-soon-label">Coming soon</p>
+            <h2 className="title">Pilot Light for SaaS</h2>
+          </div>
+          <div>
+            <p className="lede">
+              Have an idea for an app other businesses would pay for? Pilot Light will soon run it: sign-ups, subscriptions,
+              and Lena for every business that joins.
+            </p>
+            <Link href="/contact" className="link-arrow">Ask Chris about it</Link>
+          </div>
+        </div>
+      </section>
+
       <StartSection title="Ready to light it up?" pilot>
         Tell Chris how your business runs, and he&apos;ll show you what it looks like run from one place.
       </StartSection>

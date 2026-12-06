@@ -451,6 +451,11 @@ em {
 .pl-addons dl { margin-top: 44px; }
 .pl-addons dd { color: rgba(245, 241, 235, 0.78); }
 .pl .start { padding-top: 72px; }
+.pl-soon { padding-top: 88px; }
+.pl-soon-card { display: grid; gap: 18px; padding: 32px 24px; background: #fff; border-radius: 6px 28px 28px 28px; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.12), 0 30px 60px -28px rgba(28, 25, 23, 0.45); }
+.pl-soon-label { margin-bottom: 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ash-gray); }
+.pl-soon .lede { max-width: 34rem; }
+.pl-soon .link-arrow { margin-top: 18px; }
 
 @media (min-width: 600px) { .pl-addons dl { grid-template-columns: 1fr 1fr; gap: 36px 40px; } }
 @media (min-width: 700px) {
@@ -467,6 +472,8 @@ em {
   .pl-included dl { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
   .pl-addons dl { grid-template-columns: repeat(4, 1fr); gap: 48px 40px; margin-top: 64px; }
   .pl .start { padding-top: 110px; }
+  .pl-soon { padding-top: 130px; }
+  .pl-soon-card { grid-template-columns: 5fr 6fr; gap: 64px; align-items: end; padding: 56px; }
 }
 @media (min-width: 1024px) {
   .pl-hero-grid { grid-template-columns: 5fr 7fr; gap: 64px; padding-top: 72px; }
