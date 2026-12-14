@@ -8,62 +8,109 @@ import { pilotColors } from '@/lib/work';
 
 // Pilot Light is Kindling's sibling, the same but opposite, so its page flips the others: the top is night, the cream
 // rises into it, and the flame and the pointed corners lean the other way.
+//
+// What it is (pilot-light/plan.md): the system a business runs from, set up around its own website and data and worn in
+// its own brand. Lena is one part of it. Screens are from Pilot Light itself (2026-12-14): the Fuel & Flex demo, and
+// other businesses' looks under made-up names so no client's dashboard is shown.
 
 export const metadata: Metadata = {
-  title: 'Pilot Light — Your whole business, connected. Ask. Approve. Done. | Kindling Digital',
+  title: 'Pilot Light — Your whole business, run from one place | Kindling Digital',
   description:
-    'Pilot Light is built into the custom website Kindling makes for you, so your website, orders and customers run from one place. Ask Lena in plain words, tap Allow, and it’s live.',
+    'Orders, customers, bookings, payments and your website, all managed from one dashboard and iPhone app set up for your business. Built by Kindling Digital.',
 };
 
-// One conversation in the app, close up. `y` is the part of the screen shown.
-const steps = [
+// Lena never writes (plan.md, "AI edits"): she proposes, the owner's Allow runs it, and every change is verified and
+// shown on Activity with where it shows up.
+const control: [string, string][] = [
+  ['Nothing changes without your OK', 'Lena can’t change anything on her own. You press Allow, or it doesn’t happen.'],
+  ['See exactly what changes', 'Before and after, and everywhere it shows up: your dashboard, your website, Lena.'],
+  ['Checked after it runs', 'Every change is verified and kept in your Activity.'],
+];
+
+// The three places an owner spends their day. `y` is the part of the screen shown.
+const parts = [
   {
-    title: 'Ask.',
-    body: 'How are sales this month? Which orders are still open? Lena answers in plain words from your own website, orders and customers.',
-    image: '/pilot-light/ask-lena.webp',
-    alt: 'Lena answering how the month is going in the Pilot Light app',
-    y: '0%',
+    title: 'Today',
+    body: 'What needs you, with the button to handle it.',
+    image: '/pilot-light/today.webp',
+    alt: 'New orders and reviews waiting on the Today screen in Pilot Light',
+    y: '62%',
   },
   {
-    title: 'Approve.',
-    body: 'Tell Lena what to change. She shows you exactly what changes, where it shows up and which customers it affects. Nothing happens until you tap Allow.',
-    image: '/pilot-light/allow-card.webp',
-    alt: 'A price change waiting for Allow or Deny in the Pilot Light app',
-    y: '83.8%',
+    title: 'Manage',
+    body: 'Every order, product and setting, changed right where you see it.',
+    image: '/pilot-light/orders.webp',
+    alt: 'A list of orders with their status in Pilot Light',
+    y: '22%',
   },
   {
-    title: 'Done.',
-    body: 'Pilot Light verifies the change on your site afterward. If anything doesn’t match, it’s put back the way it was and you’re told in plain words.',
-    image: '/pilot-light/verified.webp',
-    alt: 'A change marked done and verified in the Pilot Light app',
-    y: '48.9%',
+    title: 'Add-ons',
+    body: 'Switch on what your business needs, when it needs it.',
+    image: '/pilot-light/addons.webp',
+    alt: 'Add-ons switched on in Pilot Light',
+    y: '100%',
   },
+];
+
+// The same Pilot Light in four businesses' looks.
+const looks = [
+  { kind: 'An electrician', image: '/pilot-light/brand-electric.webp', alt: 'An electrician’s services and prices in Pilot Light, in navy and yellow' },
+  { kind: 'A soda shop', image: '/pilot-light/brand-soda.webp', alt: 'A soda shop’s store in Pilot Light, in its pink and cream' },
+  { kind: 'A bakery', image: '/pilot-light/brand-bakery.webp', alt: 'A bakery’s orders in Pilot Light, in its sage and cream' },
+  { kind: 'A personal trainer', image: '/pilot-light/brand-training.webp', alt: 'A personal trainer’s plans in Pilot Light, in sky blue' },
 ];
 
 const notifications = [
   { title: 'New order', body: 'Morgan Ellis’s $24.78 order', when: 'now' },
-  { title: 'A customer is waiting for you', body: 'Jamie Cole: “Do you have oat milk for the protein shakes?”', when: '2m ago' },
-  { title: 'New review', body: '★★★★★ from Taylor Brooks: “Best smoothie in town.”', when: '18m ago' },
+  { title: 'New quote request', body: 'Panel upgrade from Dana Whitfield', when: '4m ago' },
+  { title: 'A customer is waiting for you', body: 'Jamie Cole: “Are you open on Sunday?”', when: '9m ago' },
+  { title: 'New review', body: '★★★★★ from Taylor Brooks: “Fast, friendly and fair.”', when: '18m ago' },
+];
+
+// The five add-ons most businesses ask for (lib/addons/catalog.ts in Pilot Light), then the rest.
+const featured = [
+  ['E-commerce', 'Online orders, products, discounts, gift cards and plans for sale, with Square or Stripe payments and refunds.'],
+  ['Bookings & Scheduling', 'Your services and prices, recurring visits, and every job from scheduled to done, with its checklist, photos and time.'],
+  ['Invoicing', 'Invoices for your customers, their payments, and reminders for unpaid balances.'],
+  ['Leads & Forms', 'Quote and inquiry requests from your website, each one followed from new to quoted.'],
+  ['Customer Email', 'Lena reads your business email and drafts replies to customers for you to approve. Runs on Google Workspace, which we can set up.'],
+];
+
+const moreAddOns = [
+  'Reviews & Reputation',
+  'Customers & Loyalty',
+  'Estimates',
+  'Blog & site edits',
+  'Lena on your website',
+  'Back Office',
+  'Smart Scanner',
+  'Route',
+  'Weather',
+  'Team Accounts',
+  'Insights & Reporting',
+  'Shipping',
+  'Events',
+  'Rentals',
+  'Client Portal',
+  'Live Delivery Tracking',
+  'Multi-Location',
+  'Directory & Listings',
+  'Text Notifications',
+  'Lena Texting',
+  'Lena Voice',
+  'Multilingual Lena',
+  'Social Media',
+  'Marketing',
+  'Accounting',
+  'Documents & E-signatures',
 ];
 
 const included = [
-  ['Pilot Light, set up for your business', 'A custom integration with your website and tools, and your invite to sign in'],
-  ['Lena', 'Ask for anything in plain words, on your dashboard or the iPhone app'],
-  ['Your choice of add‑ons', 'Pick from the add-ons below'],
-  ['Your existing tools, connected', 'Keep what you already use and we’ll connect it to Pilot Light'],
-  ['Updates & support', 'From Chris, who built it and already knows your business'],
+  ['Pilot Light, set up for your business', 'Built from your own website, with what you sell, your prices and your rules'],
   ['A custom website & full branding', 'Your domain, logo and brand packaging'],
-];
-
-const addOns = [
-  ['E-commerce', 'Orders, products, discounts and payments, managed from Pilot Light.'],
-  ['Google Workspace & email', 'Business email on your domain, set up for you, with Lena reading and answering your customers.'],
-  ['Lena on your website', 'Lena answers your customers’ questions on your site, day and night.'],
-  ['Reviews & reputation', 'Approve reviews and keep an eye on what customers are saying.'],
-  ['Bookings & scheduling', 'Appointments and bookings, with reminders and your calendar kept in step.'],
-  ['Events', 'Tickets, capacity, attendee lists and check-in for your events and classes.'],
-  ['Google Business Profile', 'Your Google listing kept current with your hours, photos and updates.'],
-  ['Smart Scanner', 'Snap a vendor invoice and Lena prices every item by your margins, flags what went up, and prints new shelf tags.'],
+  ['Your existing tools, connected', 'Keep what you already use and we’ll connect it to Pilot Light'],
+  ['Lena', 'Ask for anything, on your dashboard or the iPhone app'],
+  ['Updates & support', 'From Chris, who built it and already knows your business'],
 ];
 
 export default function PilotLightPage() {
@@ -80,21 +127,21 @@ export default function PilotLightPage() {
               </span>
             </div>
             <h1 className="title">
-              Your whole business, connected. <em>Ask. Approve. Done.</em>
+              Your whole business, <em>run from one place.</em>
             </h1>
             <p className="lede">
-              Pilot Light is built into the custom website we make for you, so your website, orders, customers and tools run
-              from one place. Ask Lena for anything in plain words, tap Allow, and it&apos;s live.
+              Orders, customers, bookings, payments and your website, all managed from one dashboard and iPhone app set
+              up for your business.
             </p>
             <div className="btn-row">
               <Link href="/contact" className="btn btn-pilot">Get Pilot Light</Link>
-              <a href="#included" className="btn pl-btn-line">What&apos;s included</a>
+              <a href="#add-ons" className="btn pl-btn-line">See the add-ons</a>
             </div>
           </div>
           <div className="pl-stage">
             <RisingFlame className="rising-flame-pilot" />
             <div className="mat">
-              <Image src="/pilot-light/allow-card-soady.webp" alt="Soady Poppers’ chat with Lena in the Pilot Light app" fill sizes="340px" quality={90} loading="eager" className="object-cover object-top" />
+              <Image src="/pilot-light/today.webp" alt="The Today screen in Pilot Light, with new orders waiting" fill sizes="(min-width: 1024px) 300px, 210px" quality={90} loading="eager" className="object-cover object-top" />
             </div>
             <RisingFlame className="rising-flame-pilot pl-edge" />
           </div>
@@ -102,26 +149,41 @@ export default function PilotLightPage() {
       </section>
 
       <section className="wrap pl-steps">
-        {steps.map((s) => (
-          <article key={s.title}>
+        {parts.map((p) => (
+          <article key={p.title}>
             <div className="mat">
-              <Image src={s.image} alt={s.alt} fill sizes="(min-width: 700px) 400px, 92vw" quality={90} className="object-cover" style={{ objectPosition: `50% ${s.y}` }} />
+              <Image src={p.image} alt={p.alt} fill sizes="(min-width: 700px) 400px, 92vw" quality={90} className="object-cover" style={{ objectPosition: `50% ${p.y}` }} />
             </div>
-            <h2 className="title">{s.title}</h2>
-            <p>{s.body}</p>
+            <h2 className="title">{p.title}</h2>
+            <p>{p.body}</p>
           </article>
         ))}
+      </section>
+
+      <section className="pl-looks">
+        <div className="wrap">
+          <div className="pl-looks-words">
+            <h2 className="title">Built around your business</h2>
+            <p className="lede">Your colors, your fonts, your products. We set it up from your own website.</p>
+          </div>
+          <ul>
+            {looks.map((l) => (
+              <li key={l.kind}>
+                <div className="mat">
+                  <Image src={l.image} alt={l.alt} fill sizes="(min-width: 900px) 280px, 45vw" quality={90} className="object-cover object-top" />
+                </div>
+                <p>{l.kind}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="pl-phone">
         <div className="wrap pl-phone-grid">
           <div>
-            <h2 className="title">Never miss an order</h2>
-            <p className="lede">
-              Pilot Light comes with an iPhone app. New orders, waiting customers and fresh reviews arrive the moment they
-              happen, and tapping one opens it right in your chat with Lena. Quiet hours keep your phone silent when you need a
-              break.
-            </p>
+            <h2 className="title">Know the moment it happens</h2>
+            <p className="lede">Orders, bookings, quote requests, reviews and customers waiting on you, sent straight to your iPhone.</p>
             <p className="pl-small">On Android? Pilot Light works in your phone&apos;s browser, with notifications by email.</p>
           </div>
           <ul className="pl-notes">
@@ -141,21 +203,47 @@ export default function PilotLightPage() {
 
       <section className="wrap pl-plan">
         <div className="mat">
-          <Image src="/pilot-light/plan-ahead.webp" alt="A post scheduled for Monday at 7 AM in the Pilot Light app" fill sizes="(min-width: 700px) 480px, 92vw" quality={90} className="object-cover" style={{ objectPosition: '50% 74.3%' }} />
+          <Image src="/pilot-light/lena-allow.webp" alt="Lena’s chat in the Pilot Light app, with a post she drafted waiting for Allow or Deny" fill sizes="(min-width: 700px) 380px, 92vw" quality={90} className="object-cover object-top" />
         </div>
         <div>
-          <h2 className="title">Plan ahead</h2>
-          <p className="lede">
-            Schedule prices, promotions and posts for later. Lena suggests a good time, you adjust it with a tap, and it
-            happens right on schedule, even while you&apos;re busy running the shop.
-          </p>
+          <h2 className="title">Ask. Approve. Done.</h2>
+          <p className="lede">Ask Lena anything about your business. She prepares the change. You decide.</p>
+          <dl>
+            {control.map(([name, note]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="add-ons" className="pl-addons">
+        <div className="wrap">
+          <h2 className="title">Pick the <span className="whitespace-nowrap">add-ons</span> you need</h2>
+          <p className="lede">Each one is priced separately and can be added at any time.</p>
+          <dl>
+            {featured.map(([name, note]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{note}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="pl-more-title">And more</h3>
+          <ul className="pl-more">
+            {moreAddOns.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section id="included" className="wrap pl-included">
         <div>
           <h2 className="title">What&apos;s included</h2>
-          <p className="lede">We set it up from your own website, with what you sell, your prices and your rules. Then we invite you in and keep it running.</p>
+          <p className="lede">We set it up, invite you in and keep it running.</p>
         </div>
         <dl>
           {included.map(([name, note]) => (
@@ -165,24 +253,6 @@ export default function PilotLightPage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className="pl-addons">
-        <div className="wrap">
-          <h2 className="title">Pick the <span className="whitespace-nowrap">add-ons</span> you need</h2>
-          <p className="lede">
-            Add-ons are what Pilot Light runs for you. Each one is priced separately and can be added at any time. Here are a
-            few favorites.
-          </p>
-          <dl>
-            {addOns.map(([name, note]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{note}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </section>
 
       {/* A tease for Pilot Light's SaaS layer (lawn-care-app's plan.md): apps other businesses sign up for, each

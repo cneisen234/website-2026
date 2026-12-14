@@ -55,7 +55,7 @@ export default function Home() {
           </article>
           <article className="home-do-software">
             <div className="mat home-do-app" style={burn(colorsOf('soady-poppers'))}>
-              <Image src="/pilot-light/allow-card-soady.webp" alt="A change to Soady Poppers waiting for the owner’s OK in the Pilot Light app" width={720} height={1468} sizes="300px" quality={90} />
+              <Image src="/pilot-light/brand-soda.webp" alt="A soda shop’s store in the Pilot Light app" width={780} height={1688} sizes="300px" quality={90} />
             </div>
             <h3>Software &amp; automation</h3>
             <p>Custom tools that take over the work you do by hand and connect the ones you already use.</p>
@@ -75,11 +75,11 @@ export default function Home() {
               </span>
             </div>
             <h2 className="title">
-              Your whole business, connected. <em>Ask. Approve. Done.</em>
+              Your whole business, <em>run from one place.</em>
             </h2>
             <p className="lede">
-              Pilot Light is the software we build into your website, so your orders, customers and tools run from one
-              place. Ask Lena for anything in plain words, tap Allow, and it&apos;s live.
+              Orders, customers, bookings, payments and your website, all managed from one dashboard and iPhone app set up for your
+              business.
             </p>
             <Link href="/pilot-light" className="btn btn-pilot">Discover Pilot Light</Link>
           </div>

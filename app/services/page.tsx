@@ -195,17 +195,17 @@ export default function Services() {
               </h2>
             </div>
             <p className="lede">
-              Run it all from one place. Pilot Light connects your website, orders, customers and tools. Ask Lena for a change
-              in plain words, tap Allow, and it&apos;s live.
+              Your whole business, run from one place: orders, customers, bookings, payments and your website, set up for
+              your business.
             </p>
             <List
               items={[
-                'Lena: ask for anything in plain words',
-                'A dashboard & iPhone app',
-                'Every change waits for your OK',
-                'New orders straight to your phone',
-                'Add-ons for orders, bookings, email & more',
+                'A dashboard & iPhone app in your brand',
+                'Orders, bookings, invoices & customers',
+                'Add-ons switched on as you grow',
+                'Notifications the moment something happens',
                 'Connects to tools you already use',
+                'Lena, who answers and prepares changes for your OK',
               ]}
             />
             <Link href="/pilot-light" className="btn btn-pilot">Discover Pilot Light</Link>
@@ -213,7 +213,7 @@ export default function Services() {
           <div className="serve-pilot-phone">
             <RisingFlame className="rising-flame-pilot" />
             <div className="mat">
-              <Image src="/pilot-light/allow-card-soady.webp" alt="A change to Soady Poppers waiting for the owner’s OK in the Pilot Light app" fill sizes="320px" quality={90} className="object-cover object-top" />
+              <Image src="/pilot-light/today.webp" alt="The Today screen in the Pilot Light app, with new orders waiting" fill sizes="320px" quality={90} className="object-cover object-top" />
             </div>
           </div>
         </div>

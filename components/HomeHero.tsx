@@ -32,7 +32,7 @@ export default function HomeHero() {
     <section className="home-hero" style={burn(shown < 0 ? kindlingColors : current.colors)}>
       <div className="wrap home-hero-top">
         <h1 className="display">
-          Websites and software built around <span className="home-hero-yours">your business.</span>
+          Custom digital solutions for <span className="home-hero-yours">your business.</span>
         </h1>
         <p className="lede">We get to know your business, design and build the technology around it, and stay with you after it&apos;s live.</p>
         <div className="btn-row">

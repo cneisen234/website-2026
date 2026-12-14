@@ -107,7 +107,7 @@ const groups: Group[] = [
       {
         question: 'What is Pilot Light?',
         answer:
-          "It's the software built into your custom website, so your website, orders, customers and tools run from one place. You ask Lena questions or tell her what to change in plain words, and she prepares it for you to approve. There's a dashboard and an iPhone app.",
+          "It's where your whole business runs from: orders, customers, bookings, payments and your website, in one dashboard and iPhone app set up for your business. Lena is built in to answer questions and prepare changes for you to approve.",
       },
       {
         question: 'Will Lena change things without asking me?',
@@ -117,7 +117,7 @@ const groups: Group[] = [
       {
         question: 'What are add-ons?',
         answer:
-          "Add-ons are what Pilot Light runs for you — things like online orders, bookings, business email with Google Workspace, reviews, events, or your Google Business Profile. The ones you choose are part of your estimate.",
+          "Add-ons are what Pilot Light runs for you — things like online orders, bookings, invoicing, quote requests, customer email or reviews. The ones you choose are part of your estimate.",
       },
       {
         question: 'Is there a limit on how much I can use Lena?',

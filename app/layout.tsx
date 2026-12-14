@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   applicationName: "Kindling Digital",
   appleWebApp: { title: "Kindling Digital" },
   openGraph: { siteName: "Kindling Digital" },
-  title: "Kindling Digital — Websites & software built around your business",
+  title: "Kindling Digital — Custom digital solutions for your business",
   description:
     "Custom websites, software and tech support built around how your business runs. Based in Fairview, Michigan.",
   // Stop phones from auto-linking example emails/phone numbers into tappable links

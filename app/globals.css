@@ -384,7 +384,7 @@ em {
 .serve-chris { aspect-ratio: 4 / 5; }
 .serve-pilot { background: var(--midnight); color: var(--bone); }
 .serve-pilot-phone { position: relative; width: 100%; max-width: 300px; margin-inline: auto; }
-.serve-pilot-phone .mat { aspect-ratio: 720 / 1468; }
+.serve-pilot-phone .mat { aspect-ratio: 780 / 1688; }
 .serve-pilot + .start { padding-top: 72px; }
 @media (max-width: 1023px) { .serve .rising-flame { display: none; } }
 @media (min-width: 1024px) {
@@ -428,6 +428,15 @@ em {
 .pl-steps .title { margin-top: 28px; }
 .pl-steps p { margin-top: 10px; max-width: 26rem; font-size: 1.06rem; line-height: 1.6; color: var(--ash-gray); }
 
+/* The same Pilot Light in four businesses' looks: phones side by side, every other one dropped a little */
+.pl-looks { padding-bottom: 120px; }
+.pl-looks-words .lede { margin-top: 18px; max-width: 34rem; }
+.pl-looks ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; margin-top: 48px; }
+.pl-looks li:nth-child(even) { transform: translateY(40px); }
+.pl-looks .mat { aspect-ratio: 39 / 70; border-width: 5px; border-radius: 4px 22px 22px 22px; }
+.pl-looks .mat img { border-radius: 1px 17px 17px 17px; }
+.pl-looks li p { margin-top: 14px; font-size: 0.95rem; color: var(--stone); }
+
 .pl-phone, .pl-addons { background: var(--midnight); color: var(--bone); padding-block: 88px; }
 .pl-phone-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .pl :is(.pl-phone, .pl-addons) .lede { margin-top: 18px; max-width: 36rem; color: rgba(245, 241, 235, 0.82); }
@@ -440,16 +449,21 @@ em {
 .pl-notes strong { font-weight: 600; }
 .pl-notes time { flex: none; font-size: 0.85rem; color: var(--ash-gray); }
 
-.pl-plan { display: grid; gap: 40px; padding-top: 88px; }
-.pl-plan .mat { aspect-ratio: 72 / 93; }
+.pl-plan { display: grid; gap: 40px; padding-top: 88px; padding-bottom: 88px; }
+.pl-plan .mat { aspect-ratio: 780 / 1688; width: 100%; max-width: 380px; justify-self: center; }
 .pl .lede { text-wrap: pretty; }
 .pl-plan .lede, .pl-included .lede { margin-top: 18px; max-width: 34rem; }
+.pl-plan dl { display: grid; gap: 22px; margin-top: 32px; max-width: 34rem; }
 .pl-included { display: grid; gap: 36px; padding-block: 88px; scroll-margin-top: 0; }
 .pl-included dl, .pl-addons dl { display: grid; gap: 26px; }
 .pl dt { font-family: var(--font-heading), Georgia, serif; font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
 .pl dd { margin-top: 5px; line-height: 1.55; color: var(--ash-gray); }
 .pl-addons dl { margin-top: 44px; }
 .pl-addons dd { color: rgba(245, 241, 235, 0.78); }
+.pl-more-title { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(245, 241, 235, 0.16); font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.pl-more { margin-top: 20px; columns: 2; column-gap: 24px; list-style: disc; padding-left: 1.1em; color: rgba(245, 241, 235, 0.85); }
+.pl-more li { break-inside: avoid; padding-block: 5px; line-height: 1.45; }
+.pl-more li::marker { color: var(--ember-orange); }
 .pl .start { padding-top: 72px; }
 .pl-soon { padding-top: 88px; }
 .pl-soon-card { display: grid; gap: 18px; padding: 32px 24px; background: #fff; border-radius: 6px 28px 28px 28px; box-shadow: 0 1px 2px rgba(28, 25, 23, 0.12), 0 30px 60px -28px rgba(28, 25, 23, 0.45); }
@@ -457,10 +471,11 @@ em {
 .pl-soon .lede { max-width: 34rem; }
 .pl-soon .link-arrow { margin-top: 18px; }
 
-@media (min-width: 600px) { .pl-addons dl { grid-template-columns: 1fr 1fr; gap: 36px 40px; } }
+@media (min-width: 600px) { .pl-addons dl { grid-template-columns: 1fr 1fr; gap: 36px 40px; } .pl-more { columns: 3; } }
 @media (min-width: 700px) {
   .pl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .pl-plan { grid-template-columns: 5fr 6fr; align-items: center; }
+  /* Side by side, the screenshot sits on the dark edge below; stacked on a phone, the words need room before it. */
+  .pl-plan { grid-template-columns: 5fr 6fr; align-items: center; padding-bottom: 0; }
 }
 @media (min-width: 900px) {
   .pl-steps { gap: 48px; padding-block: 110px 140px; }
@@ -470,7 +485,14 @@ em {
   .pl-plan { gap: 88px; padding-top: 140px; }
   .pl-included { grid-template-columns: 5fr 6fr; gap: 88px; padding-block: 140px; }
   .pl-included dl { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
-  .pl-addons dl { grid-template-columns: repeat(4, 1fr); gap: 48px 40px; margin-top: 64px; }
+  .pl-addons dl { grid-template-columns: repeat(3, 1fr); gap: 48px 48px; margin-top: 64px; }
+  .pl-more-title { margin-top: 88px; padding-top: 56px; }
+  .pl-more { columns: 4; column-gap: 40px; }
+  .pl-looks { padding-bottom: 170px; }
+  .pl-looks ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+  .pl-looks li:nth-child(even) { transform: translateY(64px); }
+  .pl-looks .mat { border-width: 7px; border-radius: 5px 26px 26px 26px; }
+  .pl-looks .mat img { border-radius: 1px 19px 19px 19px; }
   .pl .start { padding-top: 110px; }
   .pl-soon { padding-top: 130px; }
   .pl-soon-card { grid-template-columns: 5fr 6fr; gap: 64px; align-items: end; padding: 56px; }

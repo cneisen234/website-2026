@@ -40,6 +40,13 @@ const reviews: Review[] = [
       'Chris did an amazing job! He did everything in such a timely manner. The process was easy and smooth. Highly, highly recommend him!!!',
   },
   {
+    name: 'Patrick Harder',
+    company: 'Owner of Semper Fi Chimney Service',
+    project: 'semper-fi',
+    rating: 5,
+    body: 'Chris did an awesome job.',
+  },
+  {
     name: 'Barb Bills',
     company: 'Tech Help Client',
     rating: 5,
@@ -52,7 +59,8 @@ const STAR = 'M12 2l2.9 6.26L21 9.27l-4.5 4.38 1.06 6.19L12 16.9l-5.56 2.94L7.5 
 
 /** The whole review, with its first sentence leading. */
 function Words({ review }: { review: Review }) {
-  const end = review.body.search(/[.!?]\s/) + 1;
+  // A one-sentence review is all lead.
+  const end = review.body.search(/[.!?]\s/) + 1 || review.body.length;
   return (
     <figure>
       <blockquote>
