@@ -19,7 +19,7 @@ export type LegalSection = {
 
 export default function LegalPage({ title, updated, intro, sections }: { title: string; updated: string; intro: string; sections: LegalSection[] }) {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="serve-hero faq-hero legal-hero" style={burn(kindlingColors)}>
         <div className="wrap serve-hero-top">
           <h1 className="display">{title}</h1>

@@ -33,7 +33,7 @@ const colorsOf = (id: string) => projects.find((p) => p.id === id)?.colors ?? ki
 
 export default function Home() {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <HomeHero />
 
       <section className="home-do">

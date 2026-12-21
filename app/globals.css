@@ -13,7 +13,7 @@
   /* Text */
   --charcoal: #1C1917;          /* headlines on light bg */
   --ash-gray: #44403C;          /* body text on light bg */
-  --stone: #78716C;             /* muted/secondary text, labels */
+  --stone: #6E6862;             /* muted/secondary text, labels — darkened to 4.9:1 on cream (WCAG AA) */
   --bone: #F5F1EB;              /* text on dark backgrounds */
 
   /* Accent — two-orange system */
@@ -22,7 +22,15 @@
 
   /* Supporting accents (kept from your palette) */
   --honey-gold: #F0B949;
+
+  /* Keyboard focus ring (3:1 against what it sits on, WCAG 1.4.11). The bright
+     ember only glows on dark: on the light pages it's the logo's flame red
+     (3.7:1 on cream), on the midnight sections the ember, and on a client's
+     deep color field the bone (4.7:1 on the lightest field, Megan's sage). */
+  --ring: var(--ember-deep);
 }
+.home-pilot, .site-footer, .serve-pilot, .pl-hero, .pl-phone, .pl-addons, .faq-pilot { --ring: var(--ember-orange); }
+.home-hero-field, .home-do-app, .phone-menu-end, .serve-names, .serve-sell, .say-field, .reach-field { --ring: var(--bone); }
 
 @theme inline {
   --color-background: var(--background);
@@ -93,7 +101,7 @@ em {
   border-radius: 27px 5px 27px 27px;
   transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
-.btn:hover { background: var(--ember-deep); }
+.btn:hover { background: #C72E00; } /* darker ember: 4.9:1 with cream text (WCAG AA); --ember-deep is too light behind white */
 .btn-small { min-height: 44px; padding: 0 20px; font-size: 0.95rem; border-radius: 22px 4px 22px 22px; }
 .btn-line { color: var(--charcoal); background: transparent; box-shadow: inset 0 0 0 1.5px var(--charcoal); }
 .btn-line:hover { color: var(--bone); background: var(--charcoal); }
@@ -104,7 +112,14 @@ em {
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .link-arrow { display: inline-block; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
 .link-arrow:hover { text-decoration-thickness: 3px; }
-:is(.btn, .link-arrow, .home-hero-names button):focus-visible { outline: 3px solid var(--ember-orange); outline-offset: 3px; }
+:is(.btn, .link-arrow, .home-hero-names button):focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+/* Plain links wear the same branded focus ring, not the browser default */
+a:not(.btn):focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 3px; }
+
+/* Skip link: first focusable element, hidden until focused (accessibility rule 34) */
+.skip-link { position: fixed; left: 16px; top: 0; z-index: 60; transform: translateY(-120%); padding: 12px 20px; font-weight: 600; color: var(--bone); background: var(--charcoal); border-radius: 0 0 14px 14px; transition: transform 0.2s ease; }
+.skip-link:focus { transform: translateY(0); outline: 3px solid var(--ring); outline-offset: 2px; }
+main:focus { outline: none; } /* no focus box when the skip link lands focus on <main> */
 
 @media (max-width: 767px) { .site-nav-talk { display: none; } .btn-row .btn { padding-inline: 20px; } } /* the phone menu has its own */
 
@@ -133,7 +148,7 @@ em {
 .home-hero-top > .lede { margin-top: 22px; max-width: 32rem; }
 .home-hero-top > .btn-row { margin-top: 28px; }
 .home-hero-yours { color: var(--ink); transition: color 1s ease; }
-.home-hero-btn { background: var(--field); transition: background-color 1s ease; }
+.home-hero-btn { background: var(--field); color: #fff; transition: background-color 1s ease; } /* white, not bone: 4.7:1 on the lightest field (Megan's sage) */
 .home-hero-field { --flame-h: 330px; position: relative; margin-top: 300px; background: var(--field); color: #fff; transition: background-color 1s ease; }
 .home-hero-grid { display: flex; flex-direction: column-reverse; gap: 40px; padding-bottom: 64px; }
 .home-hero-stage { position: relative; }
@@ -144,10 +159,9 @@ em {
 .home-hero-phone img { border-radius: 14px 1px 14px 14px; }
 .home-hero-site img { transition: opacity 0.8s ease; }
 .home-hero-names ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
-.home-hero-names button { display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; font-family: var(--font-heading), Georgia, serif; font-size: 1.05rem; font-weight: 500; line-height: 1.15; color: rgba(255, 255, 255, 0.8); transition: color 0.3s ease; }
+.home-hero-names button { display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; font-family: var(--font-heading), Georgia, serif; font-size: 1.05rem; font-weight: 500; line-height: 1.15; color: #fff; } /* full white: 80% white was 4.4:1 on the lighter client fields (Soady's teal, Megan's sage); the chosen name keeps its ring on the dot */
 .home-hero-names button span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--warm-cream); transition: box-shadow 0.3s ease; } /* so every brand's color shows on every field */
 .home-hero-names button svg { height: 22px; }
-.home-hero-names button:hover, .home-hero-names button[aria-pressed='true'] { color: #fff; }
 .home-hero-names button[aria-pressed='true'] span { box-shadow: 0 0 0 3px var(--field), 0 0 0 5px #fff; }
 .home-hero-names p { margin: 22px 0 14px; max-width: 24rem; min-height: 3.2em; line-height: 1.6; }
 
@@ -267,7 +281,7 @@ em {
 .phone-menu-button[data-open] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .phone-menu-button[data-open] span:nth-child(2) { opacity: 0; }
 .phone-menu-button[data-open] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.phone-menu-button:focus-visible { outline: 3px solid var(--ember-orange); outline-offset: 0; border-radius: 12px; }
+.phone-menu-button:focus-visible { outline: 3px solid var(--ring); outline-offset: 0; border-radius: 12px; }
 
 .phone-menu {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; padding-top: 72px;
@@ -285,9 +299,10 @@ em {
 }
 .phone-menu-item svg { width: 20px; height: 20px; transition: transform 0.3s ease; }
 .phone-menu-item:is([aria-current], [data-current]), .phone-menu-item[aria-expanded="true"] { color: var(--ember-deep); }
+.phone-menu-item:is([aria-current], [data-current]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } /* current page: a cue beyond color (WCAG 1.4.1) */
 .phone-menu-sub { position: absolute; left: 0; top: 100%; width: 100%; padding-top: 6px; }
 .phone-menu-sub a { display: block; padding-block: 9px; font-family: var(--font-heading), Georgia, serif; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.015em; color: var(--ash-gray); }
-.phone-menu-sub a[aria-current] { color: var(--ember-deep); }
+.phone-menu-sub a[aria-current] { color: var(--ember-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .phone-menu-end { --flame-h: 150px; position: relative; margin-top: calc(var(--flame-h) * 0.7875); padding-block: 40px calc(28px + env(safe-area-inset-bottom)); background: var(--field); color: var(--bone); }
 .phone-menu-end > .wrap { position: relative; z-index: 1; } /* in front of the flame's covered part */
 .phone-menu-end .site-footer-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
@@ -321,7 +336,7 @@ em {
 .project { padding-top: 44px; padding-bottom: 150px; }
 .project-words .lede { margin-top: 16px; }
 .project-words ul { display: grid; gap: 6px 32px; margin: 20px 0 26px; font-weight: 600; }
-.project-btn { background: var(--field); }
+.project-btn { background: var(--field); color: #fff; } /* white, not bone: 4.7:1 on the lightest field (Megan's sage) */
 .project-site { position: relative; margin-top: 190px; }
 .project-desktop { aspect-ratio: 16 / 9; border-width: 6px; }
 .project-flame { position: absolute; right: 22%; bottom: calc(100% - 70px); height: 230px; }
@@ -606,7 +621,7 @@ em {
 .faq summary::before, .faq summary::after { content: ''; position: absolute; right: 6px; top: calc(50% - 1px); width: 18px; height: 2px; background: currentColor; transition: transform 0.3s ease; }
 .faq summary::after { transform: rotate(90deg); }
 .faq [open] summary::after { transform: none; }
-.faq summary:focus-visible { outline: 3px solid var(--ember-orange); outline-offset: 2px; }
+.faq summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 .faq details p { max-width: 42rem; padding: 2px 40px 28px; line-height: 1.65; text-wrap: pretty; color: var(--ash-gray); }
 .faq-pilot { background: var(--midnight); color: var(--bone); margin-bottom: 72px; }
 .faq-pilot details { border-color: rgba(245, 241, 235, 0.2); }
@@ -647,7 +662,7 @@ em {
   .reach-form option:is(:hover, :focus) { background: var(--warm-cream); outline: none; }
   .reach-form option:checked { font-weight: 600; color: #C72E00; }
 }
-.reach-form :is(input, select, textarea):focus { outline: 3px solid var(--ember-orange); outline-offset: 1px; border-color: var(--charcoal); }
+.reach-form :is(input, select, textarea):focus { outline: 3px solid var(--ring); outline-offset: 1px; border-color: var(--charcoal); }
 .reach-form label span { display: none; margin-top: 6px; font-size: 0.95rem; color: #C72E00; }
 .reach-form[data-tried] :invalid { border-color: #C72E00; }
 .reach-form[data-tried] :invalid + span { display: block; }
@@ -713,7 +728,7 @@ em {
 .legal-hero .serve-names { margin-top: 200px; }
 .legal-hero .serve-names ul { grid-template-columns: 1fr; }
 @media (min-width: 600px) { .legal-hero .serve-names ul { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
-.legal-hero [aria-current] { color: var(--ember-orange); }
+.legal-hero [aria-current] { color: var(--ember-orange); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .legal { padding-block: 56px 64px; }
 .legal > * { display: grid; gap: 14px; padding-block: 32px; }
 .legal > section { border-top: 1px solid rgba(28, 25, 23, 0.16); }

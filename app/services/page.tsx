@@ -39,7 +39,7 @@ const List = ({ items }: { items: string[] }) => (
 
 export default function Services() {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="serve-hero" style={burn(kindlingColors)}>
         <div className="wrap serve-hero-top">
           <h1 className="display">Everything we can build</h1>

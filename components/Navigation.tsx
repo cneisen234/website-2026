@@ -27,6 +27,8 @@ export default function Navigation() {
   const [shift, setShift] = useState(0);
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
   const menuRef = useRef<HTMLUListElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);   // phone menu button — focus returns here on close
+  const panelRef = useRef<HTMLDivElement>(null);       // phone menu panel — focus moves in here on open
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const run = (steps: [number, () => void][]) => {
     timers.current.forEach(clearTimeout);
@@ -81,15 +83,18 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // The open phone menu locks the page and closes on Escape
+  // The open phone menu locks the page, moves focus into itself, closes on Escape, and returns focus to the button
   useEffect(() => {
     if (!isOpen) return;
+    const toggle = toggleRef.current;
     document.body.style.overflow = 'hidden';
+    panelRef.current?.querySelector<HTMLElement>('.phone-menu-item')?.focus();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
+      toggle?.focus();
     };
   }, [isOpen]);
 
@@ -149,7 +154,7 @@ export default function Navigation() {
                                 href={child.href}
                                 onClick={() => setOpenGroup(null)}
                                 aria-current={pathname === child.href ? 'page' : undefined}
-                                className="block px-5 py-2.5 font-medium transition-colors hover:bg-[var(--warm-cream)] aria-[current]:text-[var(--ember-deep)]"
+                                className="block px-5 py-2.5 font-medium transition-colors hover:bg-[var(--warm-cream)] aria-[current]:text-[var(--ember-deep)] aria-[current]:underline aria-[current]:underline-offset-4"
                               >
                                 {child.label}
                               </Link>
@@ -186,6 +191,7 @@ export default function Navigation() {
 
             {/* Menu button — phones only. Its lines turn into an X. */}
             <button
+              ref={toggleRef}
               className="phone-menu-button md:hidden"
               data-open={isOpen || undefined}
               onClick={() => {
@@ -204,7 +210,7 @@ export default function Navigation() {
       </nav>
 
       {/* Phone menu: the page's cream, the links ruled like a list, and the flame rising from the dark field below */}
-      <div className="phone-menu md:hidden" data-open={isOpen || undefined} inert={!isOpen}>
+      <div ref={panelRef} className="phone-menu md:hidden" data-open={isOpen || undefined} inert={!isOpen}>
         <nav className="wrap phone-menu-links" aria-label="Menu">
           {/*
             A category (navigation convention, docs/site-conventions.md §4): opening it fades the other items, slides

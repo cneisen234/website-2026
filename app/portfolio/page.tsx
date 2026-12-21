@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Portfolio() {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="wrap work">
         <h1 className="display">Our work</h1>
         <p className="lede">Every site is designed and built around how that business works.</p>

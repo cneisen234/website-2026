@@ -15,7 +15,7 @@ const steps = ['Chris replies within 24 hours', 'We talk about your business', '
 
 export default function Contact() {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       {/* The flame is unlit until the form is filled in */}
       <section className="reach" style={burn(kindlingColors)}>
         <div className="wrap reach-grid">

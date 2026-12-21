@@ -30,7 +30,7 @@ const mio = projects.find((p) => p.id === 'mio-social')!;
 
 export default function About() {
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="about-hero" style={burn(kindlingColors)}>
         <div className="wrap about-hero-top">
           <h1 className="display">Hi, I&apos;m Chris.</h1>

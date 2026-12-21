@@ -154,7 +154,7 @@ const Questions = ({ group }: { group: Group }) => (
 export default function FAQ() {
   const pilot = groups.find((g) => g.id === 'pilot-light')!;
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="serve-hero faq-hero" style={burn(kindlingColors)}>
         <div className="wrap serve-hero-top">
           <h1 className="display">Frequently asked questions</h1>

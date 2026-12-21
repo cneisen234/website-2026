@@ -115,7 +115,7 @@ const included = [
 
 export default function PilotLightPage() {
   return (
-    <main className="page pl" style={burn({ ...pilotColors, field: 'var(--warm-cream)' })}>
+    <main id="main-content" tabIndex={-1} className="page pl" style={burn({ ...pilotColors, field: 'var(--warm-cream)' })}>
       <section className="pl-hero">
         <div className="wrap pl-hero-grid">
           <div className="pl-hero-words">

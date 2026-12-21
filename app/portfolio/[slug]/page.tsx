@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
 
   return (
-    <main className="page">
+    <main id="main-content" tabIndex={-1} className="page">
       <section className="wrap project" style={burn(p.colors)}>
         <div className="project-words">
           <h1 className="title">{p.name}</h1>

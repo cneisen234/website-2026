@@ -73,6 +73,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${interTight.variable} ${fraunces.variable} flex flex-col min-h-screen`}>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}

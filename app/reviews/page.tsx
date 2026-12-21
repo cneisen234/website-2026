@@ -97,7 +97,7 @@ export default function Reviews() {
   const [first, ...rest] = reviews;
   const site = siteOf(first)!;
   return (
-    <main className="page say">
+    <main id="main-content" tabIndex={-1} className="page say">
       <section className="say-hero" style={burn(site.colors)}>
         <div className="wrap say-top">
           <h1 className="display">What clients are saying</h1>

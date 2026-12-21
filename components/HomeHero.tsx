@@ -13,18 +13,22 @@ const NEXT_MS = 5500;
 
 /**
  * The flame burns Kindling red, then in each client's colors as their site comes up, moving to the next on a timer.
- * Picking a name shows that one and starts its time over.
+ * Picking a name shows that one and stops the timer (WCAG 2.2.2: moving content can be stopped). The timer also
+ * waits while the pointer or keyboard focus is on the names, so nothing changes under someone reading it.
  */
 export default function HomeHero() {
   // -1 is Kindling's own flame, before a client's site comes up.
   const [shown, setShown] = useState(-1);
+  const [picked, setPicked] = useState(false);
+  const [holding, setHolding] = useState(false);
 
   useEffect(() => {
+    if (picked || holding) return;
     // Visitors who ask for less motion get the first site, and choose the rest themselves.
     if (shown >= 0 && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setTimeout(() => setShown((shown + 1) % projects.length), shown < 0 ? CATCH_MS : NEXT_MS);
     return () => clearTimeout(timer);
-  }, [shown]);
+  }, [shown, picked, holding]);
 
   const current = projects[Math.max(shown, 0)];
 
@@ -43,11 +47,17 @@ export default function HomeHero() {
 
       <div className="home-hero-field">
         <div className="wrap home-hero-grid">
-          <div className="home-hero-names">
+          <div
+            className="home-hero-names"
+            onMouseEnter={() => setHolding(true)}
+            onMouseLeave={() => setHolding(false)}
+            onFocus={() => setHolding(true)}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHolding(false); }}
+          >
             <ul>
               {projects.map((p, i) => (
                 <li key={p.id}>
-                  <button type="button" aria-pressed={i === shown} onClick={() => setShown(i)}>
+                  <button type="button" aria-pressed={i === shown} onClick={() => { setShown(i); setPicked(true); }}>
                     <span><Flame colors={p.colors} /></span>
                     {p.name}
                   </button>
