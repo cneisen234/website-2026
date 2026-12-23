@@ -353,6 +353,22 @@ main:focus { outline: none; } /* no focus box when the skip link lands focus on 
   .project-phone img { border-radius: 20px 2px 20px 20px; }
 }
 
+/* More of what we built: a wide picture (phones show a tall one instead), then two side by side in columns cut to their
+   shapes, so they end level. No phone hangs below these, so the room .project leaves for one is given back. */
+.project-more { display: grid; gap: 44px; margin: 104px 0 -44px; }
+.project-more .mat { aspect-ratio: 3 / 4; border-width: 6px; }
+@media (max-width: 599px) { .project-more-wide { display: none; } }
+@media (min-width: 600px) { .project-more-tall { display: none; } .project-more .mat { aspect-ratio: 2400 / 1158; } }
+.project-more figure:nth-child(2) .mat { aspect-ratio: 1400 / 1072; }
+.project-more figure:nth-child(3) .mat { aspect-ratio: 1000 / 1087; }
+.project-more figcaption { margin-top: 18px; font-family: var(--font-heading), Georgia, serif; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 900px) {
+  .project-more { grid-template-columns: 1.306fr 0.92fr; gap: 72px 48px; margin: 176px 0 -64px; }
+  .project-more .mat { border-width: 8px; }
+  .project-more figure:first-child { grid-column: 1 / -1; }
+  .project-more figure:first-child .mat { border-width: 12px; }
+}
+
 /* Services: the top, with what we've built in front of the flame */
 .serve-hero { --flame-h: 330px; }
 .serve-hero-top { position: relative; z-index: 1; padding-top: 44px; }

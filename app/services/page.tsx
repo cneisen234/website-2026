@@ -24,6 +24,7 @@ const services = [
 
 const client = (id: string) => projects.find((p) => p.id === id)!;
 const soady = client('soady-poppers');
+const chamber = client('oscoda-chamber');
 const fitness = client('fitness-inspired');
 const mio = client('mio-social');
 const megans = client('megans-sourdough');
@@ -52,7 +53,7 @@ export default function Services() {
           <div className="wrap serve-names-grid">
             <div className="serve-built">
               <RisingFlame />
-              {[mio, soady, fitness].map((p) => (
+              {[chamber, soady, fitness].map((p) => (
                 <div key={p.id} className="mat">
                   <Image src={p.feature} alt={p.featureAlt} fill sizes="(min-width: 1024px) 230px, 34vw" quality={90} loading="eager" className="object-cover object-top" />
                 </div>
@@ -93,7 +94,7 @@ export default function Services() {
           </div>
           <div className="serve-phones">
             {/* Semper Fi had no branding of its own, so its site shows the branding we make */}
-            {[soady, fitness, mio, semperFi].map((p) => (
+            {[soady, chamber, mio, semperFi].map((p) => (
               <div key={p.id} className="mat">
                 <Image src={p.phone} alt={`The ${p.name} website on a phone`} fill sizes="(min-width: 1024px) 300px, 45vw" quality={90} className="object-cover object-top" />
               </div>

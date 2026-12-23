@@ -16,6 +16,9 @@ export type Project = {
   featureAlt: string;
   story: string;
   built: string[];
+  /** Three more pictures for the project's own page: a wide one (2400 x 1158, and a 1170 x 1560 one phones show in its place),
+   *  then two side by side (1400 x 1072 and 1000 x 1087). */
+  more?: { image: string; phone?: string; alt: string; name: string }[];
   colors: FlameColors;
 };
 
@@ -39,6 +42,24 @@ export const projects: Project[] = [
     story: 'A family-run soda shop in Fairview, Michigan. They needed the whole counter online, so customers can build their own soda, step by step, priced as they go.',
     built: ['Build-your-own drinks', 'Online ordering and card checkout', 'Pickup and delivery', 'Owner dashboard'],
     colors: { field: '#256E7A', flame: '#F0799F', heart: '#F4CE3C', ink: '#D85B84' },
+  },
+  {
+    id: 'oscoda-chamber',
+    name: 'Oscoda County Chamber',
+    about: 'A whole county’s visitors guide, with trail maps drawn from scratch and a year of events.',
+    href: 'https://www.oscodacountychamber.com/',
+    image: '/work/oscoda-chamber.webp',
+    phone: '/work/oscoda-chamber-phone.webp',
+    feature: '/work/oscoda-chamber-feature.webp',
+    featureAlt: 'The Wolf Creek trail map on the Chamber’s website',
+    story: 'The Chamber promotes Oscoda County’s businesses and events. We put their visitors guide online, with the river from their seal winding down the page, trail maps drawn from scratch and a calendar that works out its own dates every year.',
+    built: ['Visitors guide', 'Interactive trail and river maps', 'Events calendar', 'Places to eat, stay and shop', 'Hatch chart for trout fishing', 'Contact form'],
+    more: [
+      { image: '/work/chamber-map-open.webp', phone: '/work/chamber-map-open-phone.webp', name: 'Interactive AuSable River map', alt: 'The AuSable River map on the Chamber’s website with a numbered stop tapped, showing its name, what’s there and a button for directions' },
+      { image: '/work/chamber-calendar.webp', name: 'Events calendar', alt: 'July on the Chamber’s events calendar, with the AuSable River Canoe Marathon marked on the 24th and 25th' },
+      { image: '/work/chamber-hatches.webp', name: 'Hatch chart for trout fishing', alt: 'The mayfly chart on the Chamber’s website, with a bar for when each one hatches, April through September' },
+    ],
+    colors: { field: '#122840', flame: '#1D3A5C', heart: '#7AB33C', ink: '#5C8F2C' },
   },
   {
     id: 'fitness-inspired',
@@ -65,19 +86,6 @@ export const projects: Project[] = [
     story: 'A smoothie cafe in Mio, Michigan. We designed the whole site from their swirl logo, with a drawn easel board that shows whether they’re open.',
     built: ['Smoothie and refresher menu', 'Open sign that follows their hours', 'Directions to the shop'],
     colors: { field: '#123636', flame: '#EA1E54', heart: '#068A96', ink: '#D91942' },
-  },
-  {
-    id: 'oscoda-chamber',
-    name: 'Oscoda County Chamber',
-    about: 'Events, a member directory and a county guide, designed around the Chamber’s seal.',
-    href: 'https://oscodacountychamber.com/',
-    image: '/work/oscoda-chamber.webp',
-    phone: '/work/oscoda-chamber-phone.webp',
-    feature: '/work/oscoda-chamber-feature.webp',
-    featureAlt: 'The county guide on the Chamber’s website',
-    story: 'The Chamber promotes Oscoda County’s businesses and events. We designed the site around their seal and styled the events after their own flyers.',
-    built: ['Events calendar', 'Member directory', 'County guide'],
-    colors: { field: '#122840', flame: '#1D3A5C', heart: '#7AB33C', ink: '#5C8F2C' },
   },
   {
     id: 'megans-sourdough',

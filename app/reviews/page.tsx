@@ -16,20 +16,20 @@ type Review = { name: string; company: string; project?: string; rating: number;
 
 const reviews: Review[] = [
   {
-    name: 'Maelynn Watrous',
-    company: 'Owner of Soady Poppers',
-    project: 'soady-poppers',
-    rating: 5,
-    body:
-      "We've had a great experience working with Kindling Digital on our business website! He is extremely knowledgeable and clearly knows his stuff when it comes to web design and development. He has taken the time to explain the process, answer our questions, and help bring our ideas for the site to life. We're especially excited about the functionality he's been able to build into it and are very happy with how everything is coming together. We're looking forward to continuing to work with him as our website grows!",
-  },
-  {
     name: 'Alix Parrish',
     company: 'Oscoda County Chamber of Commerce',
     project: 'oscoda-chamber',
     rating: 5,
     body:
       "We cannot say enough great things about Kindling Digital! The Chamber of Commerce for Oscoda County had been without a functioning website for quite some time, and Kindling Digital helped us take a HUGE step forward! They created a beautiful, modern, user-friendly website that not only represents our community but also helps us better support and promote our local businesses. We especially love that Kindling Digital is a new local business helping other local businesses succeed! We couldn't be happier with the results and would highly recommend them to anyone looking to create or refresh their website. Thank you, Kindling Digital, for bringing our vision to life!",
+  },
+  {
+    name: 'Maelynn Watrous',
+    company: 'Owner of Soady Poppers',
+    project: 'soady-poppers',
+    rating: 5,
+    body:
+      "We've had a great experience working with Kindling Digital on our business website! He is extremely knowledgeable and clearly knows his stuff when it comes to web design and development. He has taken the time to explain the process, answer our questions, and help bring our ideas for the site to life. We're especially excited about the functionality he's been able to build into it and are very happy with how everything is coming together. We're looking forward to continuing to work with him as our website grows!",
   },
   {
     name: 'Ashley Wojciechowski',

@@ -47,6 +47,19 @@ export default async function ProjectPage({ params }: Props) {
             <Image src={p.feature} alt={p.featureAlt} fill sizes="(min-width: 900px) 210px, 27vw" quality={90} loading="eager" className="object-cover object-top" />
           </div>
         </div>
+        {p.more && (
+          <div className="project-more">
+            {p.more.map((m, i) => (
+              <figure key={m.image}>
+                <div className="mat">
+                  <Image src={m.image} alt={m.alt} fill sizes={i === 0 ? '(min-width: 1280px) 1200px, 94vw' : '(min-width: 900px) 690px, 94vw'} quality={90} className={`object-cover ${m.phone ? 'project-more-wide' : ''}`} />
+                  {m.phone && <Image src={m.phone} alt={m.alt} fill sizes="94vw" quality={90} className="object-cover project-more-tall" />}
+                </div>
+                <figcaption>{m.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
 
       <StartSection title="Want something like this?">

@@ -8,7 +8,7 @@ import { projects } from '@/lib/work';
 export const metadata: Metadata = {
   title: 'Portfolio | Kindling Digital',
   description:
-    'Custom websites Kindling Digital has designed and built from scratch, from online ordering and checkout to event calendars and member directories.',
+    'Custom websites Kindling Digital has designed and built from scratch, from online ordering and checkout to trail maps and event calendars.',
 };
 
 export default function Portfolio() {

@@ -41,7 +41,7 @@ export default function Home() {
           <h2 className="title">What we do for you</h2>
           <article className="home-do-site">
             <div className="mat">
-              <Image src="/work/megans-fox.webp" alt="The Megan’s Sourdough logo, with a fox curled around its name" fill sizes="(min-width: 768px) 480px, 92vw" quality={90} className="object-cover" />
+              <Image src="/work/chamber-river.webp" alt="The Oscoda County Chamber’s visitors guide, with the blue river from its seal running down the page" fill sizes="(min-width: 768px) 480px, 92vw" quality={90} className="object-cover object-top" />
             </div>
             <h3>Your website</h3>
             <p>Designed from scratch to look like your business, with your logo, colors and fonts.</p>
