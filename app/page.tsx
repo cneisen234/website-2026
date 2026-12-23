@@ -75,11 +75,11 @@ export default function Home() {
               </span>
             </div>
             <h2 className="title">
-              Your whole business, <em>run from one place.</em>
+              Your whole business, <em>working together.</em>
             </h2>
             <p className="lede">
-              Orders, customers, bookings, payments and your website, all managed from one dashboard and iPhone app set up for your
-              business.
+              It connects your website, orders, bookings, customers and payments. And just like your website, it&apos;s built
+              specifically around your business.
             </p>
             <Link href="/pilot-light" className="btn btn-pilot">Discover Pilot Light</Link>
           </div>

@@ -107,7 +107,7 @@ const groups: Group[] = [
       {
         question: 'What is Pilot Light?',
         answer:
-          "It's where your whole business runs from: orders, customers, bookings, payments and your website, in one dashboard and iPhone app set up for your business. Lena is built in to answer questions and prepare changes for you to approve.",
+          "It connects your website, orders, bookings, customers and payments, so when one thing changes, the rest keeps up. And just like your website, it's built specifically around your business. You run it from your dashboard or iPhone, or ask Lena, your AI assistant, and approve what she prepares.",
       },
       {
         question: 'Will Lena change things without asking me?',
@@ -117,7 +117,7 @@ const groups: Group[] = [
       {
         question: 'What are add-ons?',
         answer:
-          "Add-ons are what Pilot Light runs for you — things like online orders, bookings, invoicing, quote requests, customer email or reviews. The ones you choose are part of your estimate.",
+          "Each one takes care of a part of your business, like online orders, bookings, invoicing, quote requests, customer email or reviews. They work together too: finish a job, and it goes on that customer's invoice. The ones you choose are part of your estimate.",
       },
       {
         question: 'Is there a limit on how much I can use Lena?',
@@ -127,7 +127,7 @@ const groups: Group[] = [
       {
         question: 'Does it work on my phone?',
         answer:
-          "Yes. There's an iPhone app with notifications for new orders, customers who are waiting, and reviews. On Android, Pilot Light works in your phone's browser, with notifications by email.",
+          "Yes, on an iPhone. The app notifies you about new orders, customers who are waiting, and reviews. Android isn't supported right now, but it could be in the future.",
       },
     ],
   },

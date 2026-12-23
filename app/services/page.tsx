@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { burn, RisingFlame } from '@/components/Flame';
 import PilotFlame from '@/components/PilotFlame';
+import PilotPair from '@/components/PilotPair';
 import StartSection from '@/components/StartSection';
 import { integrations } from '@/lib/integrations';
 import { kindlingColors, pilotColors, projects } from '@/lib/work';
@@ -196,26 +197,24 @@ export default function Services() {
               </h2>
             </div>
             <p className="lede">
-              Your whole business, run from one place: orders, customers, bookings, payments and your website, set up for
-              your business.
+              Your website, orders, bookings, customers and payments, working together. And just like your website, it&apos;s
+              built specifically around your business.
             </p>
             <List
               items={[
+                'One change updates your website, quotes & Lena',
+                'Quotes become jobs, and jobs become invoices',
+                'Add-ons that all work together',
+                'Connects to Square, Stripe & Google Workspace',
                 'A dashboard & iPhone app in your brand',
-                'Orders, bookings, invoices & customers',
-                'Add-ons switched on as you grow',
-                'Notifications the moment something happens',
-                'Connects to tools you already use',
                 'Lena, who answers and prepares changes for your OK',
               ]}
             />
             <Link href="/pilot-light" className="btn btn-pilot">Discover Pilot Light</Link>
           </div>
-          <div className="serve-pilot-phone">
+          <div className="serve-pilot-pair">
             <RisingFlame className="rising-flame-pilot" />
-            <div className="mat">
-              <Image src="/pilot-light/today.webp" alt="The Today screen in the Pilot Light app, with new orders waiting" fill sizes="320px" quality={90} className="object-cover object-top" />
-            </div>
+            <PilotPair />
           </div>
         </div>
       </section>
